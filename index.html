@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malhya: Lands of Legends - WebApp de Reglas</title>
+    <style>
+        :root {
+            --bg-primary: #12161a;
+            --bg-secondary: #1a2026;
+            --bg-accent: #252d35;
+            --text-main: #e1e7ed;
+            --text-muted: #9aa5b1;
+            --accent: #d4a373;
+            --accent-hover: #faedcd;
+            --border: #2d3743;
+            --table-header: #1f272e;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f4f6f8;
+            --bg-secondary: #ffffff;
+            --bg-accent: #eaeef2;
+            --text-main: #1f2933;
+            --text-muted: #616e7c;
+            --accent: #b07d4e;
+            --accent-hover: #8c5e34;
+            --border: #cbd5e1;
+            --table-header: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 280px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            flex-shrink: 0;
+        }
+
+        .nav-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .nav-header h1 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            overflow-y: auto;
+            flex-grow: 1;
+            padding: 10px 0;
+        }
+
+        .nav-item button {
+            width: 100%;
+            padding: 14px 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            text-align: left;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item button:hover, .nav-item.active button {
+            color: var(--text-main);
+            background-color: var(--bg-accent);
+        }
+
+        .nav-item.active button {
+            border-left-color: var(--accent);
+            font-weight: bold;
+        }
+
+        .nav-footer {
+            padding: 15px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+        }
+
+        .theme-toggle {
+            background: var(--bg-accent);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--border);
+        }
+
+        /* Main Content Area */
+        main {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        .section-content {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin: 25px 0 12px 0;
+            color: var(--text-main);
+        }
+
+        p {
+            line-height: 1.6;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            line-height: 1.6;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        strong {
+            color: var(--accent);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--table-header);
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            nav {
+                width: 100%;
+                height: auto;
+                max-height: 60px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                position: relative;
+                z-index: 10;
+            }
+
+            .nav-header {
+                padding: 15px;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-secondary);
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                max-height: 300px;
+            }
+
+            .nav-menu.open {
+                display: block;
+            }
+
+            .nav-footer {
+                display: none;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                right: 15px;
+                top: 15px;
+                background: var(--bg-accent);
+                border: 1px solid var(--border);
+                color: var(--text-main);
+                padding: 6px 12px;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="menu-toggle" onclick="toggleMobileMenu()">☰ Menú</button>
+
+    <nav>
+        <div class="nav-header">
+            <h1>Malhya</h1>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Mementos v2</p>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item active" onclick="showSection('general')"><button>📋 General y Recursos</button></li>
+            <li class="nav-item" onclick="showSection('preparacion')"><button>⚙️ Preparación Inicial</button></li>
+            <li class="nav-item" onclick="showSection('magia')"><button>✨ Magia y Hechizos</button></li>
+            <li class="nav-item" onclick="showSection('talentos')"><button>⚔️ Talentos y Clases</button></li>
+            <li class="nav-item" onclick="showSection('movimiento')"><button>🏃 Terrenos y Movimiento</button></li>
+            <li class="nav-item" onclick="showSection('combate')"><button>🛡️ Modo Combate</button></li>
+            <li class="nav-item" onclick="showSection('infiltracion')"><button>🥷 Modo Infiltración</button></li>
+            <li class="nav-item" onclick="showSection('pruebas')"><button>🎲 Pruebas y Viaje</button></li>
+        </ul>
+        <div class="nav-footer">
+            <button class="theme-toggle" onclick="toggleTheme()">🌓 Cambiar Modo</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- GENERAL Y RECURSOS -->
+        <section id="general" class="section-content active">
+            <h2>Recordatorio General y Recursos</h2>
+            <h3>Recursos Básicos</h3>
+            <ul>
+                <li><b>Pociones:</b> Efectos disponibles de 2 curaciones, 4 curaciones o 2 puntos de aura.</li>
+                <li><b>Flechas Especiales:</b> Otorga +1 dado de potencia al ataque o aplica -1 dado de esquiva al defensor.</li>
+                <li><b>Ganzúas:</b> Permiten gestionar fallos (stops) según el color (1 parada para azules, 2 para violetas).</li>
+            </ul>
+
+            <h3>Gestión de Equipamiento</h3>
+            <ul>
+                <li><b>Equipamiento Pesado:</b> El valor total del equipo pesado debe ser menor o igual a tu Capacidad de Carga actual.</li>
+                <li><b>Límite de Objetos:</b> No puedes superar la Capacidad Máxima de transporte. Si se alcanza el límite y obtienes un objeto, debes descartar el recién recuperado o uno ya guardado.</li>
+                <li><b>Armas:</b> Máximo 2 armas por héroe en total (1 equipada y 1 guardada/enfundada).</li>
+                <li><b>Artefactos:</b> Máximo 1 por tipo. Si se desequipa o se pierde por cualquier motivo, se descarta directamente y se vuelve a mezclar en su mazo. Los artefactos equipados no se pueden intercambiar entre héroes.</li>
+            </ul>
+
+            <h3>Vida (PV) y Estados Críticos</h3>
+            <ul>
+                <li><b>Inconsciencia (0 PV):</b> El héroe ya no puede actuar. Se sustituye su miniatura por un token de héroe en la casilla. No aplica malus ni bonus por superioridad numérica o Línea de Visión (LDV).</li>
+                <li><b>Curación de Héroes Inconscientes:</b> Solo puede realizarla un aliado adyacente o en su misma casilla gastando 1 PA. El héroe inconsciente no puede autocurarse.</li>
+                <li><b>Puntos de Choque:</b> Son incurables durante el combate y se transforman automáticamente en PV al terminar la batalla. Si un héroe cae a 0 PV debido únicamente a impactos de choque, no podrá ser curado en medio del enfrentamiento.</li>
+                <li><b>Retorno al Juego:</b> El héroe curado vuelve a activarse en su próximo turno según el orden de iniciativa, recuperando todos sus PA.</li>
+            </ul>
+
+            <h3>Puesta en Espera (Mise en attente)</h3>
+            <p>Se puede activar durante el combate o la infiltración pagando el coste de PA del héroe. Se voltea el cubo azul sobre el reloj de arena. El movimiento gratuito de este turno se pierde, pero permite interrumpir turnos ajenos para reaccionar.</p>
+        </section>
+
+        <!-- PREPARACIÓN INICIAL -->
+        <section id="preparacion" class="section-content">
+            <h2>Preparación Inicial</h2>
+            <h3>Preparación General de la Mesa</h3>
+            <ul>
+                <li>Seleccionar el modo de juego: Campaña o Misión Independiente (en el Libro de Eventos).</li>
+                <li>Formar un grupo compacto de 2 a 5 héroes y tomar una hoja de guardado.</li>
+                <li>Dejar a un lado los 4 tokens de mejora vacíos y el token de Titán.</li>
+                <li>Mantener los tokens de escenario boca abajo en una reserva hasta que el juego los requiera.</li>
+            </ul>
+
+            <h3>Organización de Mazos y Cartas</h3>
+            <ul>
+                <li><b>Talentos:</b> Separar las cartas según sus correspondientes clases.</li>
+                <li><b>Armas y Objetos Comunes:</b> Retirar primero las cartas de calidad del mazo común, y luego añadir al azar el número exacto de cartas de calidad indicado en la hoja de guardado del grupo (según tu nivel de mejora de dominio). Mezclar y colocar en la mesa.</li>
+            </ul>
+
+            <h3>Equipamiento Inicial del Héroe</h3>
+            <ul>
+                <li>1 arma de "puño limpio" (garras si perteneces a la raza Antigua) + 1 arma básica elegida a mano (no al azar).</li>
+                <li>El grupo recibe 5 Monedas de Oro (PO) comunes. Además, cada héroe recibe 1 poción amarilla y 1 poción roja.</li>
+                <li><b>Cada jugador elige UNA de las siguientes opciones adicionales:</b>
+                    <ul>
+                        <li>1 arma común (roba 2 del mazo, se queda con 1).</li>
+                        <li>1 objeto común (roba 2, se queda con 1) + 2 PO para el fondo del grupo.</li>
+                        <li>5 cubos de plantas (1 de cada color) + 3 PO para el grupo.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- MAGIA Y HECHIZOS -->
+        <section id="magia" class="section-content">
+            <h2>Sistema de Magia</h2>
+            <h3>Condiciones de Lanzamiento</h3>
+            <ul>
+                <li><b>Nivel de Mhaÿ:</b> Determinado exactamente por el número de cartas de talento Mhaÿ que tenga el héroe.</li>
+                <li><b>Restricciones de Modo:</b> Los hechizos clasificados como "Ataque" solo se pueden lanzar en Modo Combate. Los hechizos "Clásicos" pueden lanzarse en combate y/o infiltración según los iconos de la carta.</li>
+                <li><b>Trayectoria:</b> Los hechizos atraviesan aliados, enemigos y obstáculos molestos sin aplicar penalizaciones ni recibir bonos de superioridad numérica. Se requiere una Línea de Visión (LDV) limpia y estar dentro del alcance.</li>
+            </ul>
+
+            <h3>Pruebas de Conjuro (Lanza los dados o planta cara)</h3>
+            <p>Se lanzan tantos dados blancos como nivel de Mhaÿ tenga el personaje frente a los dados de dificultad del objetivo.</p>
+            <ul>
+                <li>Cada icono de <b>STOP</b> obtenido obliga a gastar 1 PA extra. Si el héroe se queda sin PA para mitigar los STOP, el hechizo falla por completo y se pierden todos los PA invertidos.</li>
+                <li>El jugador puede decidir plantarse tras una tirada para asegurar los éxitos acumulados o arriesgarse a seguir tirando.</li>
+            </ul>
+            <p><b>Escudo Aurático:</b> Es la defensa exclusiva de los enemigos contra la magia. Modifica las caras de dificultad añadiendo STOP por cada escudo activo.</p>
+        </section>
+
+        <!-- TALENTOS Y CLASES -->
+        <section id="talentos" class="section-content">
+            <h2>Talentos y Gestión del Grupo</h2>
+            <h3>Adquisición de Talentos</h3>
+            <ul>
+                <li><b>Héroe NO Mhaÿ (y no quiere serlo):</b> Roba 3 cartas al azar de los mazos de clase física (Pícaro, Erudito, Explorador, Guerrero), escoge una y descarta las otras dos.</li>
+                <li><b>Convertirse en Mhaÿ:</b> Roba una Escuela de Magia al azar, toma su hechizo de ataque asociado y un hechizo clásico aleatorio. El grupo tiene un límite estricto de máximo 2 héroes Mhaÿ simultáneos.</li>
+                <li><b>Mejora de Talento:</b> Al mejorar, se voltea la carta correspondiente para mostrar su icono de nivel avanzado. Un héroe puede combinar talentos de diferentes clases sin penalización.</li>
+            </ul>
+
+            <h3>Altas y Bajas en el Grupo</h3>
+            <p>Se permite cambiar la composición del equipo en cualquier momento excepto durante un evento de la fase de viaje o en mitad de un desafío/loseta activa en la fase de exploración.</p>
+            <ul>
+                <li>Si un héroe abandona el grupo, el equipaje común, las cartas de escenario y las monedas se redistribuyen entre los miembros restantes. Los artefactos equipados y talentos personales quedan congelados en su hoja individual hasta su regreso.</li>
+            </ul>
+        </section>
+
+        <!-- TERRENOS Y MOVIMIENTO -->
+        <section id="movimiento" class="section-content">
+            <h2>Movimiento y Tipos de Terreno</h2>
+            <p>Cada héroe cuenta con un <b>Movimiento Gratuito</b> por turno que se puede ejecutar en cualquier momento, pero se pierde de inmediato si empieza adyacente a un enemigo (trabado), si pasa a ponerse en espera o si finaliza voluntariamente su turno.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo de Terreno u Obstáculo</th>
+                        <th>Coste de Movimiento</th>
+                        <th>Impacto en Línea de Visión (LDV)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Obstáculo Bloqueante</b> (Muro, línea roja)</td>
+                        <td>Prohibido cruzar</td>
+                        <td>Bloquea por completo la LDV</td>
+                    </tr>
+                    <tr>
+                        <td><b>Obstáculo Molesto</b> (Línea amarilla)</td>
+                        <td>+1 Punto de Movimiento (PM)</td>
+                        <td>Bloquea en Infiltración / Aplica malus en Combate</td>
+                    </tr>
+                    <tr>
+                        <td><b>Agua Inundada</b></td>
+                        <td>+1 PM por cada casilla</td>
+                        <td>Permite visión normal</td>
+                    </tr>
+                    <tr>
+                        <td><b>Falla / Abismo</b></td>
+                        <td>+1 PM por salto (en línea recta)</td>
+                        <td>Permite visión normal</td>
+                    </tr>
+                    <tr>
+                        <td><b>Casilla de Sombra</b></td>
+                        <td>Sin coste adicional</td>
+                        <td>Oculta al personaje (ver sección Infiltración)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><b>Regla de Empuje en Fallas:</b> Si empujas a un enemigo a una falla, es eliminado directamente. Si un héroe cae o es empujado a una falla, sus PV bajan a 0 automáticamente y se recoloca en estado inconsciente en la casilla segura más cercana.</p>
+        </section>
+
+        <!-- MODO COMBATE -->
+        <section id="combate" class="section-content">
+            <h2>Modo Combate</h2>
+            <h3>Estructura del Turno de Combate</h3>
+            <ol>
+                <li><b>Fase de Iniciativa:</b> Ordenar los tokens en el track de iniciativa. Es posible invertir PA en esta fase para subir puestos temporalmente durante el turno actual.</li>
+                <li><b>Fase de Mejora Enemiga:</b> Se roba un token de mejora aleatorio y se asigna a las fichas enemigas activas (el modo fácil anula una mejora por carta).</li>
+                <li><b>Fase de Acciones:</b> Gasto libre de PA para atacar, moverse o interactuar.</li>
+            </ol>
+
+            <h3>Resolución de Ataques</h3>
+            <p>El héroe selecciona una de las líneas de ataque activas de su arma, paga su coste en PA y lanza los dados indicados (máximo 3 dados del mismo color por tirada), sumando modificadores por talentos y superioridad numérica (+1 daño por cada aliado adyacente al objetivo).</p>
+
+            <h3>Resultados de la Defensa</h3>
+            <ul>
+                <li>Si la <b>Esquiva</b> es exitosa, se anula por completo el ataque y sus efectos nocivos.</li>
+                <li>Si la <b>Defensa es mayor que el Daño</b>, el personaje no pierde PV, pero se ejecutan los efectos secundarios tanto del atacante como del defensor.</li>
+                <li>Si la <b>Defensa es menor que el Daño</b>, la diferencia se resta directamente de los Puntos de Vida (PV) del defensor.</li>
+            </ul>
+        </section>
+
+        <!-- MODO INFILTRACIÓN -->
+        <section id="infiltracion" class="section-content">
+            <h2>Modo Infiltración</h2>
+            <h3>Mecánica de Amenaza</h3>
+            <p>La infiltración se gestiona mediante un medidor de Amenaza (Menace). Las acciones ruidosas o dejar pistas aumentan el medidor, lo que amplía el rango de visión de las patrullas enemigas y acelera sus rutas de movimiento.</p>
+
+            <h3>Acciones Especiales de Infiltración (Máximo 4 acciones por turno - 6 PA totales)</h3>
+            <ul>
+                <li><b>Asesinar Cuerpo a Cuerpo (4 PA):</b> Requiere estar adyacente. Elimina al enemigo al instante y genera un token de <b>Cadáver</b> en la casilla.</li>
+                <li><b>Asesinar a Distancia (5 PA):</b> Requiere arma a distancia y una LDV limpia. Elimina al enemigo pero genera un token de <b>Ruido</b> y un token de <b>Cadáver</b>.</li>
+                <li><b>Mover Cadáver (1 PA):</b> Permite arrastrar un cuerpo a una casilla adyacente para esconderlo. Si se arroja a una falla, el cadáver se elimina del tablero.</li>
+            </ul>
+
+            <h3>Tirada de Alerta</h3>
+            <p>Al final del turno de los héroes, se lanza 1 dado blanco por cada tipo de acción realizada. Acumular 3 dados blancos los convierte en 1 dado negro. Las caras de vigilancia aumentan la amenaza. <b>Si el dado negro muestra la cara especial de Alerta, la infiltración se rompe inmediatamente y se pasa a Modo Combate con iniciativa 0 para los héroes.</b></p>
+        </section>
+
+        <!-- PRUEBAS Y VIAJE -->
+        <section id="pruebas" class="section-content">
+            <h2>Pruebas de Competencia y Fase de Viaje</h2>
+            <h3>Resolución de Pruebas (Tests)</h3>
+            <p>Se dividen en tres tipos: <b>Solo</b> (un único héroe se encarga), <b>Individual</b> (cada héroe hace la tirada y asume su propio resultado) o <b>Grupo</b> (se acumulan los éxitos obtenidos por todos en una reserva común).</p>
+            <ul>
+                <li><b>Cerrajería (Crochetage):</b> Obligatorio gastar una ganzúa o llave. El color marca la dificultad: las ganzúas moradas son más permisivas y aguantan hasta 2 fallos (stops) antes de romperse, las azules solo toleran 1 fallo.</li>
+            </ul>
+
+            <h3>Estructura de la Fase de Viaje</h3>
+            <p>El viaje se divide en ciclos de días divididos en 6 ranuras horarias (4 de Día y 2 de Noche).</p>
+            <ul>
+                <li>Se roba una carta de viaje. Si el terreno de la carta no coincide con la posición del grupo en el mapa, se usa el reverso para resolver eventos climáticos, desvíos comerciales o recolectar recursos.</li>
+                <li>Si el terreno coincide, se desata un evento obligatorio cruzando el clima actual con la región en el Libro de Eventos.</li>
+                <li><b>Campamento Nocturno:</b> Durante las horas de noche se pueden jugar cartas de descanso para recuperar PV y reactivar tokens de Aura usando tiradas de dados especiales.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Quitar clase activa del menú
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Activar sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Activar botón del menú (buscando por el atributo onclick)
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                if (item.getAttribute('onclick').includes(sectionId)) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Cerrar menú móvil si está abierto
+            document.getElementById('navMenu').classList.remove('open');
+            
+            // Hacer scroll hacia arriba en el contenido
+            document.querySelector('main').scrollTop = 0;
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+            } else {
+                body.setAttribute('data-theme', 'light');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
