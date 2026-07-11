@@ -1,544 +1,1307 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Malhya: Lands of Legends - WebApp de Reglas</title>
-    <style>
-        :root {
-            --bg-primary: #12161a;
-            --bg-secondary: #1a2026;
-            --bg-accent: #252d35;
-            --text-main: #e1e7ed;
-            --text-muted: #9aa5b1;
-            --accent: #d4a373;
-            --accent-hover: #faedcd;
-            --border: #2d3743;
-            --table-header: #1f272e;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Malhya · Hoja de Ayuda ES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c16;
+  --bg-panel:#11142400;
+  --bg-panel-solid:#12152a;
+  --bg-card:#161a33;
+  --bg-card-hover:#1b2040;
+  --border:rgba(160,170,220,0.14);
+  --border-soft:rgba(160,170,220,0.08);
+  --text:#e9e8f4;
+  --text-dim:#9793b3;
+  --text-faint:#6b6886;
+  --aura:#57d9c9;
+  --aura-glow:rgba(87,217,201,0.35);
+  --combat:#d1554a;
+  --combat-glow:rgba(209,85,74,0.35);
+  --infil:#9376e0;
+  --infil-glow:rgba(147,118,224,0.35);
+  --travel:#d9a94f;
+  --travel-glow:rgba(217,169,79,0.35);
+  --explore:#4f9fd9;
+  --explore-glow:rgba(79,159,217,0.35);
+  --gold:#d9a94f;
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(87,217,201,0.09), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 100% 10%, rgba(147,118,224,0.08), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Source Serif 4', Georgia, serif;
+  line-height:1.55;
+  min-height:100vh;
+}
+.app{display:flex; min-height:100vh;}
 
-        [data-theme="light"] {
-            --bg-primary: #f4f6f8;
-            --bg-secondary: #ffffff;
-            --bg-accent: #eaeef2;
-            --text-main: #1f2933;
-            --text-muted: #616e7c;
-            --accent: #b07d4e;
-            --accent-hover: #8c5e34;
-            --border: #cbd5e1;
-            --table-header: #e2e8f0;
-        }
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  width:290px; flex-shrink:0;
+  background:var(--bg-panel-solid);
+  border-right:1px solid var(--border);
+  padding:22px 16px 40px;
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+}
+.brand{
+  font-family:'Cinzel', serif;
+  font-weight:700; letter-spacing:0.06em;
+  font-size:1.3rem; color:var(--text);
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:2px;
+}
+.brand .rune{
+  width:26px;height:26px;flex-shrink:0;
+  background:conic-gradient(from 45deg, var(--aura), var(--infil), var(--combat), var(--travel), var(--aura));
+  border-radius:4px; transform:rotate(45deg);
+  box-shadow:0 0 14px var(--aura-glow);
+}
+.brand-sub{
+  font-family:'Inter',sans-serif; font-size:0.68rem; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--text-faint); margin:2px 0 20px 36px;
+}
+.searchbox{position:relative; margin-bottom:18px;}
+.searchbox input{
+  width:100%; background:var(--bg-card); border:1px solid var(--border);
+  border-radius:8px; padding:10px 12px 10px 34px; color:var(--text);
+  font-family:'Inter',sans-serif; font-size:0.85rem; outline:none;
+}
+.searchbox input:focus{border-color:var(--aura); box-shadow:0 0 0 3px var(--aura-glow);}
+.searchbox svg{position:absolute; left:10px; top:50%; transform:translateY(-50%); opacity:0.5; width:14px; height:14px;}
+.searchbox .clear{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:0.9rem;
+  display:none; font-family:'Inter',sans-serif;
+}
+nav.toc{font-family:'Inter',sans-serif;}
+.toc-group{margin-bottom:4px;}
+.toc-head{
+  display:flex; align-items:center; gap:8px;
+  padding:8px 8px; border-radius:7px; cursor:pointer;
+  font-size:0.82rem; font-weight:600; color:var(--text);
+  transition:background .15s;
+}
+.toc-head:hover{background:var(--bg-card);}
+.toc-head .dot{width:9px;height:9px;border-radius:2px;flex-shrink:0; transform:rotate(45deg);}
+.toc-head .car{margin-left:auto; opacity:0.5; font-size:0.7rem; transition:transform .2s;}
+.toc-group.open .toc-head .car{transform:rotate(90deg);}
+.toc-sub{list-style:none;margin:2px 0 8px 0; padding-left:26px; display:none;}
+.toc-group.open .toc-sub{display:block;}
+.toc-sub li a{
+  display:block; padding:5px 8px; margin:1px 0; border-radius:6px;
+  color:var(--text-dim); text-decoration:none; font-size:0.78rem;
+  border-left:2px solid transparent;
+}
+.toc-sub li a:hover{color:var(--text); background:var(--bg-card);}
+.toc-sub li a.active{color:var(--text); border-left-color:var(--aura); background:var(--bg-card);}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+.legend-btn{
+  width:100%; margin-top:16px; padding:9px 10px; border-radius:8px;
+  background:var(--bg-card); border:1px solid var(--border); color:var(--text-dim);
+  font-family:'Inter',sans-serif; font-size:0.78rem; cursor:pointer; text-align:left;
+}
+.legend-btn:hover{color:var(--text); border-color:var(--aura);}
 
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            display: flex;
-            height: 100vh;
-            overflow: hidden;
-            transition: background-color 0.3s, color 0.3s;
-        }
+/* ---------- MAIN ---------- */
+main{flex:1; min-width:0; padding:36px 48px 120px; max-width:900px;}
+.masthead{margin-bottom:34px;}
+.masthead h1{
+  font-family:'Cinzel',serif; font-size:2.1rem; margin:0 0 6px; letter-spacing:0.03em;
+  background:linear-gradient(90deg,#f3f1ff,#b9b4e6 60%,#8b86bf);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.masthead p{color:var(--text-dim); font-family:'Inter',sans-serif; font-size:0.92rem; max-width:640px; margin:0;}
+.notice{
+  margin-top:16px; padding:12px 14px; border-radius:8px; background:rgba(217,169,79,0.08);
+  border:1px solid rgba(217,169,79,0.25); color:#e7cf9a; font-family:'Inter',sans-serif; font-size:0.8rem;
+}
 
-        /* Sidebar Navigation */
-        nav {
-            width: 280px;
-            background-color: var(--bg-secondary);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            flex-shrink: 0;
-        }
+.section{margin-bottom:52px; scroll-margin-top:24px;}
+.section-title{
+  display:flex; align-items:center; gap:12px; margin-bottom:6px;
+}
+.section-title .hex{
+  width:34px;height:34px;flex-shrink:0; border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif; font-weight:700; font-size:0.85rem; color:#0a0c16;
+}
+.section-title h2{
+  font-family:'Cinzel',serif; font-size:1.5rem; margin:0; letter-spacing:0.02em; color:var(--text);
+}
+.section-title .num{font-family:'Inter',sans-serif; font-size:0.7rem; color:var(--text-faint); letter-spacing:0.1em;}
+.section-thread{height:2px; margin:14px 0 22px; border-radius:2px; opacity:0.55;}
 
-        .nav-header {
-            padding: 20px;
-            border-bottom: 1px solid var(--border);
-            text-align: center;
-        }
+.card{
+  background:var(--bg-card); border:1px solid var(--border-soft); border-radius:var(--radius);
+  padding:18px 20px; margin-bottom:16px;
+}
+.card h3{
+  font-family:'Cinzel',serif; font-size:1.02rem; margin:0 0 10px; color:var(--text);
+  padding-bottom:8px; border-bottom:1px solid var(--border-soft);
+}
+.card h4{font-family:'Inter',sans-serif; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); margin:14px 0 6px;}
+.card ul{margin:0 0 0 0; padding-left:20px;}
+.card ul li{margin-bottom:6px;}
+.card ul ul{margin-top:6px;}
+.card p{margin:0 0 10px;}
+.card p:last-child{margin-bottom:0;}
+.card ol{padding-left:20px;}
+.card ol li{margin-bottom:6px;}
 
-        .nav-header h1 {
-            font-size: 1.2rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+.tag{
+  display:inline-flex; align-items:center; gap:5px; font-family:'Inter',sans-serif;
+  font-size:0.68rem; text-transform:uppercase; letter-spacing:0.07em; font-weight:600;
+  padding:3px 9px; border-radius:20px; margin-bottom:10px;
+}
+.warn{
+  background:rgba(209,85,74,0.1); border:1px solid rgba(209,85,74,0.3); border-radius:7px;
+  padding:9px 12px; margin:10px 0; font-size:0.92rem;
+}
+.warn b{color:var(--combat);}
+.note{
+  background:rgba(79,159,217,0.08); border-left:3px solid var(--explore); border-radius:0 6px 6px 0;
+  padding:8px 12px; margin:10px 0; font-size:0.88rem; color:var(--text-dim);
+}
+.example{
+  background:rgba(87,217,201,0.06); border:1px dashed rgba(87,217,201,0.3); border-radius:7px;
+  padding:12px 14px; margin:12px 0;
+}
+.example .ex-label{font-family:'Inter',sans-serif;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--aura);margin-bottom:6px;display:block;font-weight:700;}
+table{width:100%; border-collapse:collapse; margin:10px 0; font-size:0.88rem;}
+table th, table td{border:1px solid var(--border); padding:7px 9px; text-align:left; vertical-align:top;}
+table th{background:rgba(255,255,255,0.03); font-family:'Inter',sans-serif; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-dim);}
+.chip{
+  display:inline-block; width:11px;height:11px;border-radius:2px; margin-right:5px; vertical-align:-1px;
+  transform:rotate(45deg);
+}
+.chip.yellow{background:#e0c04a;} .chip.red{background:#c1443c;} .chip.green{background:#5fb87a;}
+.chip.blue{background:#4f9fd9;} .chip.violet{background:#9376e0;} .chip.black{background:#333646; border:1px solid #555;}
+.chip.white{background:#e9e8f4;border:1px solid #999;}
+.icon-inline{
+  display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;
+  font-size:0.65rem;margin-right:4px;vertical-align:-4px;background:var(--bg-panel-solid);border:1px solid var(--border);
+}
+.steps{display:flex;flex-direction:column;gap:10px;}
+.step{display:flex;gap:12px;align-items:flex-start;}
+.step .n{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:0.78rem;background:var(--bg-panel-solid);border:1px solid var(--border);color:var(--text-dim);
+}
+mark{background:rgba(217,169,79,0.35); color:inherit; padding:0 2px; border-radius:3px;}
+.hidden{display:none !important;}
+.backtotop{
+  position:fixed; bottom:26px; right:26px; width:42px;height:42px;border-radius:50%;
+  background:var(--bg-card); border:1px solid var(--border); color:var(--text-dim);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.1rem;
+  box-shadow:0 4px 18px rgba(0,0,0,0.4); opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.backtotop.show{opacity:1; pointer-events:auto;}
+.no-results{display:none; text-align:center; padding:60px 20px; color:var(--text-faint); font-family:'Inter',sans-serif;}
+.menu-toggle{
+  display:none; position:fixed; top:16px; left:16px; z-index:50; width:42px; height:42px;
+  border-radius:8px; background:var(--bg-card); border:1px solid var(--border); color:var(--text);
+  align-items:center; justify-content:center; cursor:pointer;
+}
+.legend-modal-backdrop{
+  position:fixed; inset:0; background:rgba(5,6,12,0.7); backdrop-filter:blur(2px);
+  display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
+}
+.legend-modal-backdrop.show{display:flex;}
+.legend-modal{
+  background:var(--bg-card); border:1px solid var(--border); border-radius:12px; max-width:560px;
+  width:100%; max-height:80vh; overflow-y:auto; padding:24px 26px;
+}
+.legend-modal h3{font-family:'Cinzel',serif; margin-top:0;}
+.legend-modal table{font-size:0.85rem;}
+.legend-modal .close{
+  float:right; background:none; border:none; color:var(--text-dim); font-size:1.3rem; cursor:pointer;
+}
+footer.app-footer{
+  font-family:'Inter',sans-serif; font-size:0.75rem; color:var(--text-faint); text-align:center; padding:30px 20px 60px;
+}
 
-        .nav-menu {
-            list-style: none;
-            overflow-y: auto;
-            flex-grow: 1;
-            padding: 10px 0;
-        }
-
-        .nav-item button {
-            width: 100%;
-            padding: 14px 20px;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            text-align: left;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            border-left: 4px solid transparent;
-        }
-
-        .nav-item button:hover, .nav-item.active button {
-            color: var(--text-main);
-            background-color: var(--bg-accent);
-        }
-
-        .nav-item.active button {
-            border-left-color: var(--accent);
-            font-weight: bold;
-        }
-
-        .nav-footer {
-            padding: 15px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: center;
-        }
-
-        .theme-toggle {
-            background: var(--bg-accent);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: background 0.2s;
-        }
-
-        .theme-toggle:hover {
-            background: var(--border);
-        }
-
-        /* Main Content Area */
-        main {
-            flex-grow: 1;
-            padding: 40px;
-            overflow-y: auto;
-            height: 100%;
-            scroll-behavior: smooth;
-        }
-
-        .section-content {
-            display: none;
-            max-width: 800px;
-            margin: 0 auto;
-            animation: fadeIn 0.3s ease-in-out;
-        }
-
-        .section-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h2 {
-            font-size: 1.8rem;
-            color: var(--accent);
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 8px;
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            margin: 25px 0 12px 0;
-            color: var(--text-main);
-        }
-
-        p {
-            line-height: 1.6;
-            color: var(--text-main);
-            margin-bottom: 15px;
-        }
-
-        ul, ol {
-            margin-bottom: 20px;
-            padding-left: 20px;
-        }
-
-        li {
-            line-height: 1.6;
-            margin-bottom: 8px;
-            color: var(--text-main);
-        }
-
-        strong {
-            color: var(--accent);
-        }
-
-        /* Tables */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-
-        th {
-            background-color: var(--table-header);
-            color: var(--accent);
-            font-weight: bold;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
-
-            nav {
-                width: 100%;
-                height: auto;
-                max-height: 60px;
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-                position: relative;
-                z-index: 10;
-            }
-
-            .nav-header {
-                padding: 15px;
-            }
-
-            .nav-menu {
-                display: none;
-                position: absolute;
-                top: 60px;
-                left: 0;
-                width: 100%;
-                background-color: var(--bg-secondary);
-                border-bottom: 1px solid var(--border);
-                box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-                max-height: 300px;
-            }
-
-            .nav-menu.open {
-                display: block;
-            }
-
-            .nav-footer {
-                display: none;
-            }
-
-            main {
-                padding: 20px;
-            }
-
-            .menu-toggle {
-                display: block;
-                position: absolute;
-                right: 15px;
-                top: 15px;
-                background: var(--bg-accent);
-                border: 1px solid var(--border);
-                color: var(--text-main);
-                padding: 6px 12px;
-                border-radius: 4px;
-                cursor: pointer;
-            }
-        }
-
-        @media (min-width: 769px) {
-            .menu-toggle {
-                display: none;
-            }
-        }
-    </style>
+@media (max-width: 880px){
+  .sidebar{position:fixed; left:0; top:0; z-index:60; transform:translateX(-100%); transition:transform .25s; box-shadow:0 0 40px rgba(0,0,0,0.6);}
+  .sidebar.open{transform:translateX(0);}
+  main{padding:80px 18px 100px;}
+  .menu-toggle{display:flex;}
+  .masthead h1{font-size:1.6rem;}
+}
+</style>
 </head>
 <body>
 
-    <button class="menu-toggle" onclick="toggleMobileMenu()">☰ Menú</button>
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
 
-    <nav>
-        <div class="nav-header">
-            <h1>Malhya</h1>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Mementos v2</p>
-        </div>
-        <ul class="nav-menu" id="navMenu">
-            <li class="nav-item active" onclick="showSection('general')"><button>📋 General y Recursos</button></li>
-            <li class="nav-item" onclick="showSection('preparacion')"><button>⚙️ Preparación Inicial</button></li>
-            <li class="nav-item" onclick="showSection('magia')"><button>✨ Magia y Hechizos</button></li>
-            <li class="nav-item" onclick="showSection('talentos')"><button>⚔️ Talentos y Clases</button></li>
-            <li class="nav-item" onclick="showSection('movimiento')"><button>🏃 Terrenos y Movimiento</button></li>
-            <li class="nav-item" onclick="showSection('combate')"><button>🛡️ Modo Combate</button></li>
-            <li class="nav-item" onclick="showSection('infiltracion')"><button>🥷 Modo Infiltración</button></li>
-            <li class="nav-item" onclick="showSection('pruebas')"><button>🎲 Pruebas y Viaje</button></li>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="rune"></span>MALHYA</div>
+    <div class="brand-sub">Hoja de ayuda · ES</div>
+
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar en la hoja de ayuda…">
+      <button class="clear" id="clearSearch">✕</button>
+    </div>
+
+    <nav class="toc" id="toc"></nav>
+
+    <button class="legend-btn" id="legendBtn">📖 Glosario de abreviaturas</button>
+  </aside>
+
+  <main id="mainContent">
+    <div class="masthead">
+      <h1>Hoja de Ayuda — Recordatorios de Reglas</h1>
+      <p>Traducción íntegra al español de la Aide de Jeu Malhya (v2) — Officina Monstrorum / La Boîte de Jeu. Todas las secciones, notas y ejemplos del documento original se incluyen sin resumir.</p>
+      <div class="notice">📌 Los colores de fichas, dados y flechas descritos aquí siguen lo indicado en el texto original; para el tono exacto de cada icono gráfico, consulta tu manual físico.</div>
+    </div>
+
+    <div id="sectionsRoot"></div>
+
+    <div class="no-results" id="noResults">No se ha encontrado ningún resultado para tu búsqueda.</div>
+
+    <footer class="app-footer">Traducción de aficionado sin fines comerciales · Malhya: Lands of Legends © Officina Monstrorum / La Boîte de Jeu</footer>
+  </main>
+</div>
+
+<div class="backtotop" id="backToTop">↑</div>
+
+<div class="legend-modal-backdrop" id="legendBackdrop">
+  <div class="legend-modal">
+    <button class="close" id="legendClose">✕</button>
+    <h3>Glosario de abreviaturas</h3>
+    <table>
+      <tr><th>Sigla</th><th>Significado</th></tr>
+      <tr><td>PA</td><td>Puntos de Acción</td></tr>
+      <tr><td>PV</td><td>Puntos de Vida</td></tr>
+      <tr><td>PO</td><td>Piezas de Oro</td></tr>
+      <tr><td>PM</td><td>Puntos de Movimiento</td></tr>
+      <tr><td>LDV</td><td>Línea De Visión</td></tr>
+      <tr><td>Mhaÿ</td><td>Clase mágica del juego (nombre propio, no se traduce)</td></tr>
+      <tr><td>Càc</td><td>Cuerpo a cuerpo</td></tr>
+      <tr><td>Capa</td><td>Capacidad (de porte, encumbrimiento, etc.)</td></tr>
+      <tr><td>Explora°</td><td>Fase de Exploración</td></tr>
+      <tr><td>Infiltra°</td><td>Modo Infiltración</td></tr>
+      <tr><td>Améliora°</td><td>Mejora (ficha de mejora de enemigos)</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+/* ======================= DATOS DE SECCIONES ======================= */
+const SECTIONS = [
+{id:'recordatorio', num:'01', title:'Recordatorio', color:'var(--aura)', hexbg:'var(--aura)',
+ subs:[
+  {id:'r-recursos', title:'Recursos'},
+  {id:'r-equipo', title:'Equipo'},
+  {id:'r-vida', title:'Vida'},
+  {id:'r-capitulos', title:'Capítulos'},
+  {id:'r-pa', title:'Puntos de Acción (PA) / En espera'}
+ ],
+ html:`
+  <div class="card" id="r-recursos">
+    <h3>Recursos</h3>
+    <h4>Efectos Poción</h4>
+    <ul>
+      <li><span class="chip yellow"></span> 2 curaciones</li>
+      <li><span class="chip red"></span> 4 curaciones</li>
+      <li><span class="chip green"></span> 2 auras</li>
+    </ul>
+    <h4>Efectos Flecha</h4>
+    <ul>
+      <li>+1 dado de potencia a su ataque</li>
+      <li>-1 PA de coste de ataque</li>
+      <li>-1 dado de esquiva al defensor</li>
+    </ul>
+    <h4>Efectos Ganzúa / Llave</h4>
+    <ul>
+      <li><span class="chip blue"></span> 1 stop</li>
+      <li><span class="chip violet"></span> 2 stops (ver "FORZADO DE CERRADURAS")</li>
+    </ul>
+    <h4>Tipos de ficha (recursos)</h4>
+    <p>Materia · Llave y Ganzúa · Poción · Flecha especial · Planta</p>
+  </div>
+
+  <div class="card" id="r-equipo">
+    <h3>Equipo</h3>
+    <ul>
+      <li><b>Equipo pesado</b> ≤ Capacidad de encumbrimiento</li>
+      <li><b>Nº de objetos</b> ≤ Capacidad máxima de porte (si se alcanza la capacidad máxima, descartar el objeto recuperado o un objeto ya guardado)</li>
+      <li><b>2 armas máx. por héroe</b> (de las cuales 1 a distancia)</li>
+      <li><b>Artefacto:</b> 1 máximo por tipo; si se desequipa o se pierde, se descarta y se mezcla de nuevo en el mazo</li>
+      <li class="warn">❗ Un artefacto equipado no puede intercambiarse (intercambiado = desequipado = perdido)</li>
+      <li><b>Intercambio:</b>
+        <ul>
+          <li>Fuera de la fase de exploración ⇒ sin restricciones</li>
+          <li>Durante la fase de exploración ⇒ el héroe en cuyo turno se realiza paga 1 PA y debe estar adyacente / imposible durante combate o infiltración</li>
         </ul>
-        <div class="nav-footer">
-            <button class="theme-toggle" onclick="toggleTheme()">🌓 Cambiar Modo</button>
-        </div>
-    </nav>
+      </li>
+      <li><b>Excedente</b> en combate o infiltración = objeto en el suelo (cubo) que puede recogerse</li>
+    </ul>
+  </div>
 
-    <main>
-        <!-- GENERAL Y RECURSOS -->
-        <section id="general" class="section-content active">
-            <h2>Recordatorio General y Recursos</h2>
-            <h3>Recursos Básicos</h3>
-            <ul>
-                <li><b>Pociones:</b> Efectos disponibles de 2 curaciones, 4 curaciones o 2 puntos de aura.</li>
-                <li><b>Flechas Especiales:</b> Otorga +1 dado de potencia al ataque o aplica -1 dado de esquiva al defensor.</li>
-                <li><b>Ganzúas:</b> Permiten gestionar fallos (stops) según el color (1 parada para azules, 2 para violetas).</li>
-            </ul>
+  <div class="card" id="r-vida">
+    <h3>Vida</h3>
+    <ul>
+      <li>1 curación = 1 herida ➡ daño, O bien 1 daño ➡ Punto de Vida (PV)</li>
+      <li><b>Héroe con 0 PV = inconsciente</b> (no puede actuar más)
+        <ul>
+          <li>Intercambiar la figura con la ficha de iniciativa del héroe en su casilla (sin malus ni bonus por número o LDV)</li>
+          <li>Curación posible (no los chocs) únicamente por 1 héroe adyacente o en la misma casilla (la autocuración no es posible)</li>
+          <li>Intercambio posible de poción (u otro objeto) con un héroe inconsciente (1 PA)</li>
+          <li>Prueba de competencia posible (sin bonus/malus vinculado a la prueba)</li>
+        </ul>
+      </li>
+      <li>NB: algunas armaduras deben descartarse porque se consideran destruidas cuando los PV llegan a 0 durante un ataque</li>
+      <li><b>Un héroe curado vuelve al juego:</b>
+        <ul>
+          <li>cuando llega de nuevo su turno (según iniciativa)</li>
+          <li>con todos sus PA</li>
+          <li>con todos sus puntos de choc transformados en PV</li>
+        </ul>
+      </li>
+      <li>Los chocs son incurables; todos se recuperan tras el combate (un héroe con 0 PV solo por chocs = incurable durante el combate)</li>
+    </ul>
+  </div>
 
-            <h3>Gestión de Equipamiento</h3>
-            <ul>
-                <li><b>Equipamiento Pesado:</b> El valor total del equipo pesado debe ser menor o igual a tu Capacidad de Carga actual.</li>
-                <li><b>Límite de Objetos:</b> No puedes superar la Capacidad Máxima de transporte. Si se alcanza el límite y obtienes un objeto, debes descartar el recién recuperado o uno ya guardado.</li>
-                <li><b>Armas:</b> Máximo 2 armas por héroe en total (1 equipada y 1 guardada/enfundada).</li>
-                <li><b>Artefactos:</b> Máximo 1 por tipo. Si se desequipa o se pierde por cualquier motivo, se descarta directamente y se vuelve a mezclar en su mazo. Los artefactos equipados no se pueden intercambiar entre héroes.</li>
-            </ul>
+  <div class="card" id="r-capitulos">
+    <h3>Capítulos</h3>
+    <p>Entrada de Evento · Capítulo de Evento · Libro de Eventos · Capítulo del libro de Aventura en curso · Capítulo del libro de Exploración</p>
+  </div>
 
-            <h3>Vida (PV) y Estados Críticos</h3>
-            <ul>
-                <li><b>Inconsciencia (0 PV):</b> El héroe ya no puede actuar. Se sustituye su miniatura por un token de héroe en la casilla. No aplica malus ni bonus por superioridad numérica o Línea de Visión (LDV).</li>
-                <li><b>Curación de Héroes Inconscientes:</b> Solo puede realizarla un aliado adyacente o en su misma casilla gastando 1 PA. El héroe inconsciente no puede autocurarse.</li>
-                <li><b>Puntos de Choque:</b> Son incurables durante el combate y se transforman automáticamente en PV al terminar la batalla. Si un héroe cae a 0 PV debido únicamente a impactos de choque, no podrá ser curado en medio del enfrentamiento.</li>
-                <li><b>Retorno al Juego:</b> El héroe curado vuelve a activarse en su próximo turno según el orden de iniciativa, recuperando todos sus PA.</li>
-            </ul>
+  <div class="card" id="r-pa">
+    <h3>Puntos de Acción (PA) / En espera</h3>
+    <p>En infiltración o en combate.</p>
+    <h4>Ponerse en espera (durante infiltración o combate)</h4>
+    <ul>
+      <li>Gastar el coste en PA (según el héroe) para ponerse en espera / voltear el cubo azul en el reloj de arena</li>
+      <li>El desplazamiento gratuito se pierde</li>
+      <li>Volver al juego gratis: voltear el cubo y jugar</li>
+      <li>Se puede recuperar la iniciativa durante el turno de 1 héroe/enemigo (ej.: interrumpir 1 desplazamiento, retomar la mano para atacar, pero no durante un ataque)</li>
+      <li>Ver el libro de reglas para más información</li>
+    </ul>
+  </div>
+ `
+},
 
-            <h3>Puesta en Espera (Mise en attente)</h3>
-            <p>Se puede activar durante el combate o la infiltración pagando el coste de PA del héroe. Se voltea el cubo azul sobre el reloj de arena. El movimiento gratuito de este turno se pierde, pero permite interrumpir turnos ajenos para reaccionar.</p>
-        </section>
+{id:'configuracion', num:'02', title:'Configuración inicial', color:'var(--travel)',
+ subs:[
+  {id:'c-general', title:'Preparación general'},
+  {id:'c-cartas', title:'Cartas'},
+  {id:'c-heroes', title:'Héroes'},
+  {id:'c-guardado', title:'Guardado / Reanudar partida'},
+  {id:'c-otras', title:'Otras cartas'}
+ ],
+ html:`
+  <div class="card" id="c-general">
+    <h3>Preparación general</h3>
+    <ul>
+      <li>Jugar la campaña o 1 misión independiente (en el libro de eventos)</li>
+      <li>Formar un grupo de 2 a 5 héroes. Tomar 1 hoja de guardado</li>
+      <li>Dejar aparte las 4 fichas de mejora vacías y la ficha de titán</li>
+      <li>Fichas de escenario: conservarlas en un mazo sobre la zona de juego hasta que se necesiten</li>
+    </ul>
+  </div>
 
-        <!-- PREPARACIÓN INICIAL -->
-        <section id="preparacion" class="section-content">
-            <h2>Preparación Inicial</h2>
-            <h3>Preparación General de la Mesa</h3>
-            <ul>
-                <li>Seleccionar el modo de juego: Campaña o Misión Independiente (en el Libro de Eventos).</li>
-                <li>Formar un grupo compacto de 2 a 5 héroes y tomar una hoja de guardado.</li>
-                <li>Dejar a un lado los 4 tokens de mejora vacíos y el token de Titán.</li>
-                <li>Mantener los tokens de escenario boca abajo en una reserva hasta que el juego los requiera.</li>
-            </ul>
+  <div class="card" id="c-cartas">
+    <h3>Cartas</h3>
+    <ul>
+      <li><b>Cartas talento:</b> separar las cartas talento de las distintas clases</li>
+      <li><b>Cartas armas y objetos:</b> retirar las cartas de calidad del mazo de "armas comunes" y añadir después el número de cartas de calidad (elegidas al azar) indicado en la hoja de guardado (mejora de dominio). Igual para el mazo de "objetos comunes". Mezclar cada mazo de cartas objeto y arma por tipo. Colocarlos en la zona de juego</li>
+      <li><b>Cartas acción y escenario:</b> guardarlas en la zona de juego hasta que se necesiten</li>
+    </ul>
+    <p style="color:var(--text-dim);font-size:0.85rem;">Componentes: 46 cartas Objeto común · 26 cartas Objeto raro · 87 cartas Escenario · 30 cartas Acción · 18 cartas Arma común · 11 cartas Arma rara · 5 cartas Arma básica</p>
+  </div>
 
-            <h3>Organización de Mazos y Cartas</h3>
-            <ul>
-                <li><b>Talentos:</b> Separar las cartas según sus correspondientes clases.</li>
-                <li><b>Armas y Objetos Comunes:</b> Retirar primero las cartas de calidad del mazo común, y luego añadir al azar el número exacto de cartas de calidad indicado en la hoja de guardado del grupo (según tu nivel de mejora de dominio). Mezclar y colocar en la mesa.</li>
-            </ul>
+  <div class="card" id="c-heroes">
+    <h3>Héroes</h3>
+    <ul>
+      <li>1 arma "manos desnudas" (garras si es Antigua) + 1 arma de base a elección <u>(no al azar)</u></li>
+      <li>5 PO (para el grupo) / 1 poción amarilla + 1 poción roja (por héroe)</li>
+      <li>A elección, por héroe (solo 1 opción):
+        <ul>
+          <li>1 arma común (robar 2, quedarse con 1)</li>
+          <li>1 objeto común (robar 2, quedarse con 1) + 2 PO (para el grupo)</li>
+          <li>5 cubos de planta (1 de cada color) + 3 PO (para el grupo)</li>
+        </ul>
+      </li>
+      <li>Talento: elegir uno según el método indicado (ver "Talentos y escuelas de magia")</li>
+      <li>Capacidad de porte: colocar 1 cubo de color distinto por cada héroe en la zona de porte</li>
+      <li>Colocar en cada héroe los cubos de acción, iniciativa y desplazamiento</li>
+    </ul>
+  </div>
 
-            <h3>Equipamiento Inicial del Héroe</h3>
-            <ul>
-                <li>1 arma de "puño limpio" (garras si perteneces a la raza Antigua) + 1 arma básica elegida a mano (no al azar).</li>
-                <li>El grupo recibe 5 Monedas de Oro (PO) comunes. Además, cada héroe recibe 1 poción amarilla y 1 poción roja.</li>
-                <li><b>Cada jugador elige UNA de las siguientes opciones adicionales:</b>
-                    <ul>
-                        <li>1 arma común (roba 2 del mazo, se queda con 1).</li>
-                        <li>1 objeto común (roba 2, se queda con 1) + 2 PO para el fondo del grupo.</li>
-                        <li>5 cubos de plantas (1 de cada color) + 3 PO para el grupo.</li>
-                    </ul>
-                </li>
-            </ul>
-        </section>
+  <div class="card" id="c-guardado">
+    <h3>Guardado / Reanudar partida</h3>
+    <ul>
+      <li>Usar la hoja de guardado para anotar el avance del grupo, los elementos poseídos, los puntos, etc.</li>
+      <li>Para reanudar una partida, reconstruye el espacio de juego, los héroes y la zona de juego según las hojas de guardado</li>
+    </ul>
+  </div>
 
-        <!-- MAGIA Y HECHIZOS -->
-        <section id="magia" class="section-content">
-            <h2>Sistema de Magia</h2>
-            <h3>Condiciones de Lanzamiento</h3>
-            <ul>
-                <li><b>Nivel de Mhaÿ:</b> Determinado exactamente por el número de cartas de talento Mhaÿ que tenga el héroe.</li>
-                <li><b>Restricciones de Modo:</b> Los hechizos clasificados como "Ataque" solo se pueden lanzar en Modo Combate. Los hechizos "Clásicos" pueden lanzarse en combate y/o infiltración según los iconos de la carta.</li>
-                <li><b>Trayectoria:</b> Los hechizos atraviesan aliados, enemigos y obstáculos molestos sin aplicar penalizaciones ni recibir bonos de superioridad numérica. Se requiere una Línea de Visión (LDV) limpia y estar dentro del alcance.</li>
-            </ul>
+  <div class="card" id="c-otras">
+    <h3>Otras cartas</h3>
+    <h4>Carta Vestimenta</h4>
+    <p>1 sola por grupo. Hacer una elección si es necesario.</p>
+    <h4>Carta de Estado (enfermedad, envenenamiento, accidente aurático)</h4>
+    <p>Ver los efectos negativos indicados en la carta y cómo resolver el estado (descartar plantas, gastar PO en el pueblo…).</p>
+    <h4>Carta de Reglas (objetivo, recursos raros, cuenta atrás)</h4>
+    <ul>
+      <li><b>Carta objetivo:</b> transforma a un personaje en objetivo (a menudo para un personaje externo al grupo, al que hay que proteger)</li>
+      <li><b>Carta recursos raros:</b> permite transformar/vender recursos a buen precio en el mercado o a un revendedor</li>
+      <li><b>Carta cuenta atrás:</b> permite crear una cuenta atrás. Si el cristal alcanza el símbolo, comprobar/aplicar el efecto asociado</li>
+    </ul>
+    <h4>Carta Piedra de Aura</h4>
+    <p>Permite a cualquier héroe, incluso si no es Mhaÿ, lanzar un hechizo. Esta carta se puede vender.</p>
+    <h4>Carta Escarabajo Emperador</h4>
+    <p>Permite disponer de una reserva de aura utilizable por cualquier héroe.</p>
+    <h4>Losetas de Mazmorra</h4>
+    <p>Asociar con la carta de evento, pero lo que se comprueba es el modo del grupo, no la meteorología (infiltración o combate).</p>
+  </div>
+ `
+},
 
-            <h3>Pruebas de Conjuro (Lanza los dados o planta cara)</h3>
-            <p>Se lanzan tantos dados blancos como nivel de Mhaÿ tenga el personaje frente a los dados de dificultad del objetivo.</p>
-            <ul>
-                <li>Cada icono de <b>STOP</b> obtenido obliga a gastar 1 PA extra. Si el héroe se queda sin PA para mitigar los STOP, el hechizo falla por completo y se pierden todos los PA invertidos.</li>
-                <li>El jugador puede decidir plantarse tras una tirada para asegurar los éxitos acumulados o arriesgarse a seguir tirando.</li>
-            </ul>
-            <p><b>Escudo Aurático:</b> Es la defensa exclusiva de los enemigos contra la magia. Modifica las caras de dificultad añadiendo STOP por cada escudo activo.</p>
-        </section>
+{id:'magia', num:'03', title:'Magia', color:'var(--aura)',
+ subs:[
+  {id:'m-lanzar', title:'Lanzar un hechizo (Héroe)'},
+  {id:'m-ejemplo', title:'Ejemplo de hechizo con prueba de competencia'},
+  {id:'m-enemigo', title:'Lanzar un hechizo (Enemigo) / Ataque aurático a distancia'},
+  {id:'m-escudo', title:'Escudo aurático'}
+ ],
+ html:`
+  <div class="card" id="m-lanzar">
+    <h3>Lanzar un hechizo (Héroe)</h3>
+    <ul>
+      <li><b>Nivel de Mhaÿ</b> = nº de talentos Mhaÿ</li>
+      <li><b>Hechizo de ataque:</b> solo en modo combate</li>
+      <li><b>Hechizo clásico:</b> según el icono, en modo combate y/o en modo infiltración</li>
+      <li>Los hechizos se pueden lanzar sobre enemigos adyacentes y/o sobre un objetivo enfrentado, sin malus</li>
+      <li>Los hechizos atraviesan aliados, enemigos y obstáculos molestos sin malus y sin bonus por número</li>
+    </ul>
+    <h4>En todos los casos</h4>
+    <ul>
+      <li>Requiere LDV válida hasta el objetivo y dentro del alcance (indicado en la carta del hechizo)</li>
+      <li>Coste en PA + (opcional) reducción según la escuela de magia</li>
+    </ul>
+    <h4>Hechizo con prueba de competencia</h4>
+    <ul>
+      <li>"Stop o sigo" (ver "PRUEBA DE COMPETENCIA")</li>
+      <li>Dados blancos = nivel de Mhaÿ (= nº de talentos Mhaÿ)</li>
+      <li>Stop = se pierde 1 PA <b>❗</b> si no hay suficientes PA para pagar el hechizo, se pierden todos los PA y el hechizo se anula</li>
+      <li>Otros efectos según el hechizo</li>
+    </ul>
+    <h4>Hechizo sin prueba de competencia ("hechizo de efectos")</h4>
+    <p>Descripción en la propia carta.</p>
+    <h4>Efecto pasivo adicional</h4>
+    <p><b>❗</b> en la parte baja de la carta de hechizo significa "mientras tengas este hechizo, la cara especial = éxito en las pruebas con la aptitud de fuerza" (no influye en el lanzamiento del hechizo).</p>
+  </div>
 
-        <!-- TALENTOS Y CLASES -->
-        <section id="talentos" class="section-content">
-            <h2>Talentos y Gestión del Grupo</h2>
-            <h3>Adquisición de Talentos</h3>
-            <ul>
-                <li><b>Héroe NO Mhaÿ (y no quiere serlo):</b> Roba 3 cartas al azar de los mazos de clase física (Pícaro, Erudito, Explorador, Guerrero), escoge una y descarta las otras dos.</li>
-                <li><b>Convertirse en Mhaÿ:</b> Roba una Escuela de Magia al azar, toma su hechizo de ataque asociado y un hechizo clásico aleatorio. El grupo tiene un límite estricto de máximo 2 héroes Mhaÿ simultáneos.</li>
-                <li><b>Mejora de Talento:</b> Al mejorar, se voltea la carta correspondiente para mostrar su icono de nivel avanzado. Un héroe puede combinar talentos de diferentes clases sin penalización.</li>
-            </ul>
+  <div class="card" id="m-ejemplo">
+    <h3>Ejemplo de hechizo con prueba de competencia</h3>
+    <p>Elementos de la carta de ejemplo (Cinekinesia):</p>
+    <ol>
+      <li>Carta de Hechizo, Hechizo de ataque, escuela y nombre del hechizo</li>
+      <li>Alcance del hechizo</li>
+      <li>Condición de lanzamiento:
+        <ul>
+          <li>El héroe gasta 4 PA para intentar lanzar el hechizo (coste base)</li>
+          <li>El héroe obtiene 1 dado de competencia por nivel de Mhaÿ que posea, frente a 2 dados de dificultad</li>
+        </ul>
+      </li>
+      <li>Condición adicional: por cada escudo aurático del enemigo, la cara especial del dado de dificultad = STOP</li>
+      <li>Efectos de éxito:
+        <ul>
+          <li>Cada par de éxitos permite atraer/repeler 1 casilla</li>
+          <li>Cada éxito provoca 1 daño</li>
+        </ul>
+      </li>
+      <li>Efectos de los stops: cada STOP hace que el héroe gaste 1 PA</li>
+    </ol>
+    <div class="example">
+      <span class="ex-label">Pasos del test</span>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div>El héroe paga el coste del hechizo</div></div>
+        <div class="step"><div class="n">2</div><div>El héroe lanza los dados. Si hay uno o más STOP, debe pagar el coste adicional. Si no puede pagarlo, el hechizo falla y el test termina</div></div>
+        <div class="step"><div class="n">3</div><div>El héroe decide si continúa o detiene el test<br>— Si continúa, repite el paso 2<br>— Si se detiene, usa los éxitos acumulados y desencadena los efectos de éxito</div></div>
+      </div>
+    </div>
+    <div class="note">El test falla si el héroe no puede pagar todos los PA/fichas de aura requeridos. El test tiene éxito si el héroe paga el coste y decide poner fin al test.</div>
+  </div>
 
-            <h3>Altas y Bajas en el Grupo</h3>
-            <p>Se permite cambiar la composición del equipo en cualquier momento excepto durante un evento de la fase de viaje o en mitad de un desafío/loseta activa en la fase de exploración.</p>
-            <ul>
-                <li>Si un héroe abandona el grupo, el equipaje común, las cartas de escenario y las monedas se redistribuyen entre los miembros restantes. Los artefactos equipados y talentos personales quedan congelados en su hoja individual hasta su regreso.</li>
-            </ul>
-        </section>
+  <div class="card" id="m-enemigo">
+    <h3>Lanzar un hechizo (Enemigo) / Ataque aurático a distancia</h3>
+    <p>Un enemigo con este icono ataca a distancia mediante un "ataque aurático".</p>
+    <p>⇒ Cada escudo aurático del héroe = +1 dado de esquiva (máximo 3)</p>
+  </div>
 
-        <!-- TERRENOS Y MOVIMIENTO -->
-        <section id="movimiento" class="section-content">
-            <h2>Movimiento y Tipos de Terreno</h2>
-            <p>Cada héroe cuenta con un <b>Movimiento Gratuito</b> por turno que se puede ejecutar en cualquier momento, pero se pierde de inmediato si empieza adyacente a un enemigo (trabado), si pasa a ponerse en espera o si finaliza voluntariamente su turno.</p>
-            
-            <table>
-                <thead>
-                    <tr>
-                        <th>Tipo de Terreno u Obstáculo</th>
-                        <th>Coste de Movimiento</th>
-                        <th>Impacto en Línea de Visión (LDV)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><b>Obstáculo Bloqueante</b> (Muro, línea roja)</td>
-                        <td>Prohibido cruzar</td>
-                        <td>Bloquea por completo la LDV</td>
-                    </tr>
-                    <tr>
-                        <td><b>Obstáculo Molesto</b> (Línea amarilla)</td>
-                        <td>+1 Punto de Movimiento (PM)</td>
-                        <td>Bloquea en Infiltración / Aplica malus en Combate</td>
-                    </tr>
-                    <tr>
-                        <td><b>Agua Inundada</b></td>
-                        <td>+1 PM por cada casilla</td>
-                        <td>Permite visión normal</td>
-                    </tr>
-                    <tr>
-                        <td><b>Falla / Abismo</b></td>
-                        <td>+1 PM por salto (en línea recta)</td>
-                        <td>Permite visión normal</td>
-                    </tr>
-                    <tr>
-                        <td><b>Casilla de Sombra</b></td>
-                        <td>Sin coste adicional</td>
-                        <td>Oculta al personaje (ver sección Infiltración)</td>
-                    </tr>
-                </tbody>
-            </table>
+  <div class="card" id="m-escudo">
+    <h3>Escudo aurático</h3>
+    <p>Es la única defensa posible de los enemigos contra los hechizos.</p>
+    <p>⇒ Ver la carta del hechizo que indica la condición del escudo aurático para el enemigo.</p>
+  </div>
+ `
+},
 
-            <p><b>Regla de Empuje en Fallas:</b> Si empujas a un enemigo a una falla, es eliminado directamente. Si un héroe cae o es empujado a una falla, sus PV bajan a 0 automáticamente y se recoloca en estado inconsciente en la casilla segura más cercana.</p>
-        </section>
+{id:'talentos', num:'04', title:'Talentos y escuelas de magia (Mhaÿ)', color:'var(--aura)',
+ subs:[
+  {id:'t-clases', title:'Clases y escuelas'},
+  {id:'t-eleccion', title:'Elección del talento'},
+  {id:'t-anadir', title:'Añadir héroe'},
+  {id:'t-retirar', title:'Retirar héroe'}
+ ],
+ html:`
+  <div class="card" id="t-clases">
+    <h3>Clases de talento y escuelas de magia</h3>
+    <table>
+      <tr><th>Clases de talento</th><td>Pícaro · Erudito · Explorador (Ranger) · Mhaÿ · Guerrero</td></tr>
+      <tr><th>Escuelas de magia</th><td>Talento de Mhaÿ → Escuela del Cuerpo · Escuela de los Elementos · Escuela del Tiempo · Escuela del Espíritu</td></tr>
+    </table>
+  </div>
 
-        <!-- MODO COMBATE -->
-        <section id="combate" class="section-content">
-            <h2>Modo Combate</h2>
-            <h3>Estructura del Turno de Combate</h3>
-            <ol>
-                <li><b>Fase de Iniciativa:</b> Ordenar los tokens en el track de iniciativa. Es posible invertir PA en esta fase para subir puestos temporalmente durante el turno actual.</li>
-                <li><b>Fase de Mejora Enemiga:</b> Se roba un token de mejora aleatorio y se asigna a las fichas enemigas activas (el modo fácil anula una mejora por carta).</li>
-                <li><b>Fase de Acciones:</b> Gasto libre de PA para atacar, moverse o interactuar.</li>
-            </ol>
+  <div class="card" id="t-eleccion">
+    <h3>Elección del talento</h3>
+    <ul>
+      <li><b>No es Mhaÿ y no quiere convertirse en Mhaÿ:</b> robar 3 cartas de talento al azar de uno o varios mazos de clases accesibles (Pícaro, Erudito, Explorador, Guerrero). Elegir 1 y descartar el resto</li>
+      <li><b>No es Mhaÿ y quiere convertirse en Mhaÿ:</b> robar 1 carta de Escuela al azar y la carta de hechizo de ataque indicada en la carta de Escuela. Robar también 1 carta de hechizo clásico al azar adicional</li>
+      <li><b>Es Mhaÿ:</b> robar 3 cartas de talento al azar de uno o varios mazos de clases accesibles (Pícaro, Erudito, Explorador, Guerrero, Mhaÿ-Carta de mejora). Elegir 1 y descartar el resto. Si se elige "Mhaÿ-Carta de mejora", robar también 1 carta de hechizo clásico al azar adicional</li>
+    </ul>
+    <p>Tipos de carta de hechizo: Cartas Hechizo de ataque · Cartas Hechizo clásico (12 en total) · Carta Escuela · Carta de mejora</p>
+    <p>NB: algunos talentos tienen condiciones de activación.</p>
+    <p>NB2: mezclar las cartas de cada clase antes y después de elegir el talento.</p>
+    <ul>
+      <li class="warn"><b>❗</b> Máximo 2 héroes Mhaÿ en el equipo (ver "MAGIA")</li>
+      <li><b>Nuevo talento:</b> colocarlo con el icono negro arriba a la derecha</li>
+      <li><b>Mejora de talento:</b> voltear la carta de talento elegida (icono negro abajo a la izquierda)</li>
+      <li><b>Intercambio de hechizo:</b> a veces se propone durante la aventura (solo es posible en hechizos clásicos, no en hechizos de ataque)</li>
+      <li>Un héroe puede tener talentos de clases diferentes</li>
+      <li>Nivel de Mhaÿ = nº de cartas de talento Mhaÿ del héroe</li>
+    </ul>
+  </div>
 
-            <h3>Resolución de Ataques</h3>
-            <p>El héroe selecciona una de las líneas de ataque activas de su arma, paga su coste en PA y lanza los dados indicados (máximo 3 dados del mismo color por tirada), sumando modificadores por talentos y superioridad numérica (+1 daño por cada aliado adyacente al objetivo).</p>
+  <div class="card" id="t-anadir">
+    <h3>Añadir héroe</h3>
+    <p>Se puede retirar/añadir 1 héroe cuando se quiera, excepto "en fase de viaje durante un evento" y "en fase de exploración durante un desafío o si el lugar/tablero ya está colocado".</p>
+    <p>Cuando un nuevo héroe entra en juego, seguir los pasos de puesta en juego de un nuevo héroe y después subirlo al mismo nivel que el grupo (anotado en la hoja de guardado de escenario, pestaña "aventura").</p>
+  </div>
 
-            <h3>Resultados de la Defensa</h3>
-            <ul>
-                <li>Si la <b>Esquiva</b> es exitosa, se anula por completo el ataque y sus efectos nocivos.</li>
-                <li>Si la <b>Defensa es mayor que el Daño</b>, el personaje no pierde PV, pero se ejecutan los efectos secundarios tanto del atacante como del defensor.</li>
-                <li>Si la <b>Defensa es menor que el Daño</b>, la diferencia se resta directamente de los Puntos de Vida (PV) del defensor.</li>
-            </ul>
-        </section>
+  <div class="card" id="t-retirar">
+    <h3>Retirar héroe</h3>
+    <p>Cuando se retira 1 héroe del juego, el resto del grupo recupera:</p>
+    <ul>
+      <li>Sus cartas de escenario en la mochila y sus fichas de escenario</li>
+      <li>Cartas de armas y objetos, recursos ⇒ repartir entre los demás héroes según el espacio disponible (o guardarlos aparte si el héroe que se va podría volver más tarde)</li>
+    </ul>
+    <p><b>No recuperables:</b></p>
+    <ul>
+      <li>Cartas de artefacto equipadas por el héroe que se retira ⇒ descartar y mezclar en sus mazos respectivos (o guardar aparte si vuelve a entrar en juego más tarde)</li>
+      <li>Cartas de talento (y las posibles cartas de hechizo asociadas) ⇒ apartarlas y reservarlas para su vuelta al juego</li>
+      <li>Otras cartas: apartarlas si se prevé su vuelta. Si no se prevé retorno, mezclarlas en sus mazos respectivos</li>
+    </ul>
+    <p>Una vez hecho el reparto, el jugador crea una hoja de guardado de personaje para anotar los elementos no recuperados por el grupo (que recuperará al volver al juego). Estos elementos (cartas, cristales, cubos…) se guardan después (mazos, reservas…).</p>
+    <p>NB: si algunos equipos ya no están disponibles cuando el héroe vuelve, no puede recuperarlos. En ese caso, se aplican las reglas de puesta en juego de un nuevo héroe.</p>
+  </div>
+ `
+},
 
-        <!-- MODO INFILTRACIÓN -->
-        <section id="infiltracion" class="section-content">
-            <h2>Modo Infiltración</h2>
-            <h3>Mecánica de Amenaza</h3>
-            <p>La infiltración se gestiona mediante un medidor de Amenaza (Menace). Las acciones ruidosas o dejar pistas aumentan el medidor, lo que amplía el rango de visión de las patrullas enemigas y acelera sus rutas de movimiento.</p>
+{id:'exploracion-gen', num:'05', title:'Exploración: generalidades', color:'var(--explore)',
+ subs:[
+  {id:'e-mise', title:'Configuración / generalidades'},
+  {id:'e-desplazamiento', title:'Desplazamiento'}
+ ],
+ html:`
+  <div class="card" id="e-mise">
+    <h3>Configuración / generalidades</h3>
+    <ul>
+      <li><b>Colocación de desafío, losetas, enemigos:</b> ver el libro de exploración y lo indicado a continuación</li>
+      <li><b>Despliegue de héroes:</b> orden a elección, encima o lo más cerca posible del punto de despliegue / si hay puntos 1 y 2, tomar el 1</li>
+      <li><b>Fichas de interés:</b> colocarlas según lo indicado en el plano; representan zonas de interés para los héroes (si un héroe está encima, consultar de inmediato el nº de capítulo del libro de aventura o del libro de eventos)</li>
+      <li><b>Fichas de acceso:</b> punto de referencia en modo infiltración o salida del lugar en curso (a menudo asociadas a una ficha de interés)</li>
+      <li><b>Fichas de invocación:</b> para el despliegue de las figuras enemigas (u otro uso en modo infiltración)</li>
+      <li><b>Consignas:</b> en el libro de exploración, generalmente arriba a la derecha. Si se cumplen, aplicar el efecto de inmediato</li>
+      <li><b>1 figura por casilla</b></li>
+      <li><b>Cambio de armadura posible</b> antes de entrar en una nueva sala</li>
+    </ul>
+  </div>
 
-            <h3>Acciones Especiales de Infiltración (Máximo 4 acciones por turno - 6 PA totales)</h3>
-            <ul>
-                <li><b>Asesinar Cuerpo a Cuerpo (4 PA):</b> Requiere estar adyacente. Elimina al enemigo al instante y genera un token de <b>Cadáver</b> en la casilla.</li>
-                <li><b>Asesinar a Distancia (5 PA):</b> Requiere arma a distancia y una LDV limpia. Elimina al enemigo pero genera un token de <b>Ruido</b> y un token de <b>Cadáver</b>.</li>
-                <li><b>Mover Cadáver (1 PA):</b> Permite arrastrar un cuerpo a una casilla adyacente para esconderlo. Si se arroja a una falla, el cadáver se elimina del tablero.</li>
-            </ul>
+  <div class="card" id="e-desplazamiento">
+    <h3>Desplazamiento</h3>
+    <h4>Héroes</h4>
+    <ul>
+      <li><b>Desplazamiento gratuito</b> (1 vez por turno, ver la carta del héroe):
+        <ul>
+          <li>Utilizable una sola vez, cuando se quiera durante el turno (incluso tras un desplazamiento de pago)</li>
+          <li>Se pierde si el héroe está adyacente a un enemigo (enfrentado), O si se pone en espera, O si termina su turno</li>
+        </ul>
+      </li>
+      <li><b>Desplazamiento adicional:</b>
+        <ul>
+          <li>Gastar 1 PA por PM deseado (indicado en el tablero del héroe)</li>
+          <li>Utilizable tantas veces como se quiera, cuando se quiera durante el turno, incluso tras ponerse en espera</li>
+          <li>Se pierde si el héroe está adyacente a un enemigo, O si se pone en espera, O si termina su turno</li>
+        </ul>
+      </li>
+    </ul>
+    <h4>Enemigos</h4>
+    <p>Desplazamiento indicado en su carta.</p>
+    <p><b>Figura de 4 casillas:</b> ver el libro de reglas.</p>
+    <h4>Héroes y enemigos</h4>
+    <ul>
+      <li>Atravesar un aliado = correcto si se tienen suficientes Puntos de Movimiento (PM)</li>
+      <li>Atravesar un enemigo/obstáculo bloqueante/muro/puerta = prohibido</li>
+    </ul>
+    <table>
+      <tr><th>Elemento</th><th>Efecto</th></tr>
+      <tr><td>Obstáculo bloqueante (muro, puerta, línea roja)</td><td>Desplazamiento prohibido (salvo en diagonal)</td></tr>
+      <tr><td>Obstáculo molesto (línea amarilla punteada)</td><td>Coste +1 PM para atravesar la línea (salvo en diagonal)</td></tr>
+      <tr><td>Agua</td><td>Coste +1 PM por casilla inundada atravesada</td></tr>
+      <tr><td>Sima / grieta</td><td>Coste +1 PM por casilla de sima saltada (prohibido terminar sobre una sima; salto en línea recta)</td></tr>
+      <tr><td>Sombra</td><td>Sin coste adicional (ver "INFILTRACIÓN")</td></tr>
+    </table>
+    <ul>
+      <li>Enemigo empujado a una sima ⇒ se retira la figura del tablero, queda eliminado</li>
+      <li>Héroe empujado a una sima ⇒ PV = 0 y la ficha de iniciativa se coloca en la casilla válida más cercana</li>
+      <li class="warn"><b>❗</b> Desplazamiento ligero: sin coste adicional</li>
+    </ul>
+    <table>
+      <tr><th>Tipo de movimiento</th><th>Obstáculo bloqueante</th><th>Obstáculo molesto</th><th>Casilla de sima</th><th>Casilla de agua</th><th>Casilla de sombra</th></tr>
+      <tr><td>Desplazamiento — atravesar</td><td>✗</td><td>+1 PM</td><td>+1 PM (sin poder detenerse)</td><td>+1 PM</td><td>✓</td></tr>
+      <tr><td>Desplazamiento — rozar / bordear</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    </table>
+  </div>
+ `
+},
 
-            <h3>Tirada de Alerta</h3>
-            <p>Al final del turno de los héroes, se lanza 1 dado blanco por cada tipo de acción realizada. Acumular 3 dados blancos los convierte en 1 dado negro. Las caras de vigilancia aumentan la amenaza. <b>Si el dado negro muestra la cara especial de Alerta, la infiltración se rompe inmediatamente y se pasa a Modo Combate con iniciativa 0 para los héroes.</b></p>
-        </section>
+{id:'linea-vision', num:'06', title:'Línea de visión y desafíos', color:'var(--explore)',
+ subs:[
+  {id:'l-ldv', title:'Línea de visión (entre 2 personajes)'},
+  {id:'l-desafios', title:'Desafío Encuentro / Desafío Prueba'}
+ ],
+ html:`
+  <div class="card" id="l-ldv">
+    <h3>Línea de visión (entre 2 personajes)</h3>
+    <p>Solo hay línea de visión si los personajes están separados por al menos 1 casilla.</p>
+    <ul>
+      <li>Personajes en la misma fila/columna: medir de centro a centro de las casillas</li>
+      <li>En caso contrario, medir entre las 2 esquinas más cercanas de las casillas</li>
+      <li>Se considera que la línea de visión "toca" o "atraviesa" según el caso ilustrado en el manual (dos personajes en diagonal exacta: la línea toca la casilla intermedia; en otros ángulos, la línea la atraviesa)</li>
+    </ul>
+    <h4>Línea de visión NO válida (ataque a distancia / lanzar hechizo imposible) si:</h4>
+    <ul>
+      <li>Se toca o atraviesa un obstáculo bloqueante (muro, puerta, línea roja), sea cual sea la situación</li>
+      <li>Se toca o atraviesa un obstáculo molesto (línea amarilla punteada), en infiltración</li>
+      <li>Sombra (salvo si adyacente)</li>
+    </ul>
+    <h4>Línea de visión válida (ataque a distancia posible pero con malus) si:</h4>
+    <ul>
+      <li>No hay obstáculo</li>
+      <li>Se toca o atraviesa un obstáculo molesto, en combate</li>
+    </ul>
+    <table>
+      <tr><th></th><th>Obstáculo bloqueante</th><th>Obstáculo molesto</th><th>Casilla de sima</th><th>Casilla de agua</th><th>Casilla de sombra</th></tr>
+      <tr><td>Validez de la línea de visión</td><td>✗</td><td>✓ (no válida si adyacente, salvo excepción)</td><td>✓</td><td>✓</td><td>✓ (no válida si adyacente, salvo excepción)</td></tr>
+      <tr><td>Ataque a distancia</td><td>✗ imposible</td><td>✓ (posible con malus; posible sin malus para la figura atacante + flecha especial)</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    </table>
+    <h4>Línea de visión y personajes</h4>
+    <ul>
+      <li>El aliado (b) no es un obstáculo para el enemigo (a) si este quiere disparar a través de él para alcanzar a su adversario (c)</li>
+      <li>El héroe (d) es un obstáculo molesto para el enemigo (a) si quiere disparar a través de él para alcanzar a su adversario (e)</li>
+      <li>En el sentido contrario, (b) molesta a (c) para alcanzar a (a), pero (d) no molesta a (e) para alcanzar a (a)</li>
+      <li>El aliado (f) no es un obstáculo para el enemigo (a) si este dispara sobre el héroe (g), porque la línea de visión toca pero no atraviesa la casilla del héroe (f)</li>
+    </ul>
+  </div>
 
-        <!-- PRUEBAS Y VIAJE -->
-        <section id="pruebas" class="section-content">
-            <h2>Pruebas de Competencia y Fase de Viaje</h2>
-            <h3>Resolución de Pruebas (Tests)</h3>
-            <p>Se dividen en tres tipos: <b>Solo</b> (un único héroe se encarga), <b>Individual</b> (cada héroe hace la tirada y asume su propio resultado) o <b>Grupo</b> (se acumulan los éxitos obtenidos por todos en una reserva común).</p>
-            <ul>
-                <li><b>Cerrajería (Crochetage):</b> Obligatorio gastar una ganzúa o llave. El color marca la dificultad: las ganzúas moradas son más permisivas y aguantan hasta 2 fallos (stops) antes de romperse, las azules solo toleran 1 fallo.</li>
-            </ul>
+  <div class="card" id="l-desafios">
+    <h3>Desafío Encuentro / Desafío Prueba</h3>
+    <ul>
+      <li><b>Desafío Encuentro</b> = combate particular contra un monstruo con un funcionamiento específico
+        <ul>
+          <li>Con puesta en juego, consignas y reglas específicas detalladas en el libro de exploración</li>
+          <li>Posibilidad de varias zonas atacables por el monstruo (donde se colocan los héroes)</li>
+        </ul>
+      </li>
+      <li><b>Desafío Prueba</b> (ej.: persecución, concurso de bebida, penetrar en un campamento…)</li>
+    </ul>
+    <p>NB: algunos desafíos tienen zonas de salida y de llegada.</p>
+  </div>
+ `
+},
 
-            <h3>Estructura de la Fase de Viaje</h3>
-            <p>El viaje se divide en ciclos de días divididos en 6 ranuras horarias (4 de Día y 2 de Noche).</p>
-            <ul>
-                <li>Se roba una carta de viaje. Si el terreno de la carta no coincide con la posición del grupo en el mapa, se usa el reverso para resolver eventos climáticos, desvíos comerciales o recolectar recursos.</li>
-                <li>Si el terreno coincide, se desata un evento obligatorio cruzando el clima actual con la región en el Libro de Eventos.</li>
-                <li><b>Campamento Nocturno:</b> Durante las horas de noche se pueden jugar cartas de descanso para recuperar PV y reactivar tokens de Aura usando tiradas de dados especiales.</li>
-            </ul>
-        </section>
-    </main>
+{id:'combate', num:'07', title:'Exploración: combate', color:'var(--combat)',
+ subs:[
+  {id:'k-mise', title:'Configuración / fases de juego'},
+  {id:'k-general', title:'General'},
+  {id:'k-ataque', title:'Ataque y defensa'},
+  {id:'k-danos', title:'Daños y defensa'},
+  {id:'k-atraer', title:'Efecto particular: atraer y repeler'},
+  {id:'k-largo', title:'Ataque largo / otros efectos / efecto de zona'},
+  {id:'k-enemigos', title:'Enemigos: objetivo, desplazamiento, ataque'},
+  {id:'k-fin', title:'Fin de combate'}
+ ],
+ html:`
+  <div class="card" id="k-mise">
+    <h3>Configuración / fases de juego</h3>
+    <ul>
+      <li>Sacar las cartas de enemigo visibles; colocar cristales = PV sobre las cartas</li>
+      <li><b>Fase de Iniciativa:</b> colocar las fichas de iniciativa de héroes/enemigos en la regla de iniciativa según la puntuación de iniciativa de cada uno<br>
+        <span style="color:var(--text-dim);font-size:0.85rem;">NB: un héroe puede gastar PA para aumentar su iniciativa durante 1 turno (sin mover el cubo de iniciativa)<br>NB: en caso de empate de iniciativa, los jugadores decidien el orden de turno de héroes/enemigos</span>
+      </li>
+      <li><b>Fase de mejora de enemigos:</b> robar una ficha de mejora al azar / colocarla en las cartas de enemigo (modo fácil: -1 ficha por carta)</li>
+      <li><b>Fase de Acción</b> (con coste en PA, varias acciones posibles a elección): desplazarse, atacar, lanzar hechizo, interactuar<br>
+        <span style="color:var(--text-dim);font-size:0.85rem;">NB: si hay suficientes PA, es posible atacar varias veces por turno</span>
+      </li>
+      <li><b>Ponerse en espera</b> (PA del tablero del héroe): ver la página "Recordatorio"</li>
+    </ul>
+  </div>
 
-    <script>
-        function showSection(sectionId) {
-            // Ocultar todas las secciones
-            document.querySelectorAll('.section-content').forEach(section => {
-                section.classList.remove('active');
-            });
-            // Quitar clase activa del menú
-            document.querySelectorAll('.nav-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            
-            // Activar sección seleccionada
-            document.getElementById(sectionId).classList.add('active');
-            
-            // Activar botón del menú (buscando por el atributo onclick)
-            const navItems = document.querySelectorAll('.nav-item');
-            navItems.forEach(item => {
-                if (item.getAttribute('onclick').includes(sectionId)) {
-                    item.classList.add('active');
-                }
-            });
+  <div class="card" id="k-general">
+    <h3>General</h3>
+    <ul>
+      <li>Héroe/Enemigo está enfrentado si tiene al menos 1 adversario en una casilla adyacente. Si está enfrentado ⇒ pierde su desplazamiento gratuito para el turno en curso (los PA se pueden usar para desplazarse)</li>
+      <li>El desplazamiento del enemigo siempre es por el camino más corto; se privilegia el camino con el coste de desplazamiento mínimo</li>
+      <li>Es imposible abandonar el lugar mientras haya un enemigo vivo</li>
+      <li>Un héroe fuera del tablero se reintegra al tablero al comenzar el combate (en la última casilla ocupada o en la más próxima)</li>
+      <li>Si un héroe sufre un efecto sobre su iniciativa, el efecto es válido para el turno siguiente. Si es un efecto de anulación, voltear el cubo</li>
+      <li>Noción de alcance: un ataque no puede realizarse más lejos que el alcance indicado (distancia de ataque limitada)</li>
+    </ul>
+  </div>
 
-            // Cerrar menú móvil si está abierto
-            document.getElementById('navMenu').classList.remove('open');
-            
-            // Hacer scroll hacia arriba en el contenido
-            document.querySelector('main').scrollTop = 0;
-        }
+  <div class="card" id="k-ataque">
+    <h3>Ataque (dados amarillo/rojo) y Defensa (dados azul/negro)</h3>
+    <h4>Ataque del héroe</h4>
+    <ul>
+      <li>Seleccionar una línea de ataque del arma entre las desbloqueadas, según el valor de característica / gastar los PA de la línea</li>
+      <li>Dados de la línea de ataque del arma + dados vinculados a talentos, armas, equipo, aura, etc. + bonus/malus</li>
+    </ul>
+    <h4>Defensa del enemigo (en la carta del enemigo)</h4>
+    <ul>
+      <li>Dados de defensa de la carta + dados de fichas de mejora − dados suprimidos por el ataque/hechizo del héroe + bonus/malus</li>
+    </ul>
+    <p><b>Lanzar los dados de ataque del héroe + defensa del enemigo</b> (❗máximo 3 dados del mismo color lanzados por el héroe) y aplicar los daños.</p>
+    <h4>Ataque del enemigo (en la carta del enemigo)</h4>
+    <ul>
+      <li>Dados de ataque de la carta + dados de fichas de mejora − dados suprimidos por el ataque/hechizo del héroe + bonus/malus</li>
+    </ul>
+    <h4>Defensa del héroe</h4>
+    <ul>
+      <li>Dados de la línea de defensa del arma (posible coste en PA) + dados de la línea de defensa de la armadura + bonus/malus</li>
+    </ul>
+    <p><b>Lanzar los dados de ataque del enemigo + defensa del héroe.</b></p>
+    <p class="warn"><b>❗</b> Efectos de ataque: atraer/repeler, pérdida de iniciativa, ataque largo… / Efectos de defensa: contraataque</p>
+    <ul>
+      <li>Si el enemigo tiene ataque de zona, alcanza las 8 casillas alrededor del objetivo con el mismo ataque</li>
+      <li>Si el enemigo tiene varias líneas de ataque, resolver cada línea en orden (sin desplazarse)</li>
+      <li>NB: una armadura destructible puede descartarse para obtener más dados de defensa o esquivar</li>
+      <li>Recordatorio: algunas armaduras se destruyen (durante un ataque) si los PV del héroe llegan a 0</li>
+    </ul>
+    <div class="warn">
+      <b>Malus para el atacante</b> ⇒ +1 dado negro (máximo) para el objetivo si:
+      <ul style="margin-top:6px;">
+        <li>está adyacente al atacante O a un aliado del atacante</li>
+        <li>la LDV atraviesa (y no solo toca) al menos a un aliado del objetivo</li>
+        <li>la LDV atraviesa o toca al menos un obstáculo molesto</li>
+      </ul>
+      <b>Bonus</b> ⇒ según la flecha especial utilizada (1 flecha por ataque)
+    </div>
+  </div>
 
-        function toggleTheme() {
-            const body = document.body;
-            if (body.getAttribute('data-theme') === 'light') {
-                body.removeAttribute('data-theme');
-            } else {
-                body.setAttribute('data-theme', 'light');
-            }
-        }
+  <div class="card" id="k-danos">
+    <h3>Daños y defensa</h3>
+    <ul>
+      <li><b>Daño</b> = daños, O herida, O choc (<b>❗</b> los enemigos solo sufren daños)</li>
+      <li><b>Esquiva:</b> anula "ataque + efectos adicionales" / se aplican los efectos adicionales de defensa</li>
+      <li>1 ficha de esquiva anula 1 daño</li>
+      <li>Nº fichas de esquiva &gt; nº de daños: como Esquiva (anulación total)</li>
+      <li>Nº fichas de esquiva = nº de daños: solo se aplican los efectos adicionales de ataque y defensa</li>
+      <li>Nº fichas de esquiva &lt; nº de daños: los daños no defendidos = PV perdidos / se aplican los efectos adicionales de ataque y defensa</li>
+      <li>Cara especial = depende del defensor (❗acumulativo)</li>
+    </ul>
+    <p>Tener en cuenta los daños de talentos, armas, equipos, aura, efectos pasivos, superioridad numérica…</p>
+    <p><b>Superioridad numérica:</b> +1 daño por aliado adyacente.</p>
+    <div class="note" style="margin-top:14px;">
+      <b>Ataque a distancia (sin hechizo)</b> — posible si la LDV es válida. Ver malus/bonus arriba.
+    </div>
+  </div>
 
-        function toggleMobileMenu() {
-            const menu = document.getElementById('navMenu');
-            menu.classList.toggle('open');
-        }
-    </script>
+  <div class="card" id="k-atraer">
+    <h3>Efecto particular: atraer y repeler</h3>
+    <ul>
+      <li>En línea recta</li>
+      <li>Si hay una sima ⇒ enemigo eliminado / héroe inconsciente</li>
+      <li>Si es empujado/atraído contra un obstáculo bloqueante ⇒ 1 daño por casilla de desplazamiento no realizada (sin defensa posible)</li>
+    </ul>
+  </div>
+
+  <div class="card" id="k-largo">
+    <h3>Ataque largo / otros efectos particulares / efecto de zona</h3>
+    <ul>
+      <li><b>Ataque largo</b> (héroe y enemigo):
+        <ul>
+          <li>Igual que el cuerpo a cuerpo pero a 2 casillas; puede atravesar 1 personaje (pero no 1 obstáculo bloqueante); se aplica el bonus por superioridad numérica</li>
+        </ul>
+      </li>
+      <li><b>Efecto de zona</b> (héroe y enemigo): el arma alcanza a los adversarios en las casillas indicadas
+        <ul>
+          <li>1 solo lanzamiento de ataque se enfrenta a la defensa de cada objetivo (orden establecido por los jugadores)</li>
+          <li>Utilizable en todas las direcciones</li>
+        </ul>
+      </li>
+    </ul>
+    <p style="color:var(--text-dim);font-size:0.85rem;">Ejemplos de otros efectos particulares descritos en las cartas: la línea anula un dado de defensa (con ficha de Aura, permite aplicar este efecto a una de las líneas indicadas) · la línea anula un dado de esquiva y, si un enemigo es eliminado con este ataque, el héroe obtiene 2 escudos (con ficha de Aura) · una vez resuelta toda la acción, el héroe puede desplazarse 1 casilla en la dirección que desee · este es un efecto de contraataque: si una cara especial de dado de defensa se revela, una vez resuelta la acción, el enemigo que atacó al héroe recibe 2 daños automáticos sin defensa posible.</p>
+  </div>
+
+  <div class="card" id="k-enemigos">
+    <h3>Enemigos: objetivo, desplazamiento, ataque</h3>
+    <h4>⚔ Cuerpo a cuerpo (orden a seguir)</h4>
+    <ul>
+      <li><b>Op. 1:</b> enemigo enfrentado con al menos 1 héroe
+        <ul>
+          <li>Si es encarnizado, ataca a un héroe enfrentado ya atacado (por este grupo, con prioridad)</li>
+          <li>En caso contrario, ataca a 1 héroe adyacente, preferentemente uno no atacado aún este turno</li>
+        </ul>
+      </li>
+      <li><b>Op. 2:</b> enemigo no enfrentado
+        <ul>
+          <li>Si es encarnizado, se desplaza hacia el héroe enfrentado más cercano y lo ataca (con prioridad, un héroe ya atacado)</li>
+          <li>En caso contrario, se desplaza hacia el héroe no enfrentado más cercano, lo enfrenta y lo ataca</li>
+          <li>En caso contrario, se desplaza hacia el héroe enfrentado más cercano y lo ataca (con prioridad, un héroe no atacado aún)</li>
+        </ul>
+      </li>
+      <li><b>Op. 3:</b> el enemigo no tiene ningún héroe a su alcance de enfrentamiento
+        <ul><li>Se desplaza al máximo de su desplazamiento hacia el héroe más cercano</li></ul>
+      </li>
+    </ul>
+    <h4>🏹 Distancia (orden a seguir)</h4>
+    <ul>
+      <li><b>Op. 1:</b> enemigo enfrentado con al menos 1 héroe
+        <ul>
+          <li>Si tiene la ficha correspondiente, se desplaza X casillas (el desplazamiento de la ficha) y pierde su desplazamiento de carta, sin ponerse adyacente a ningún héroe. Al desengancharse, se mueve de manera que obtenga 1 LDV sin malus y luego ataca (con prioridad, un héroe no atacado aún)</li>
+          <li>En caso contrario, permanece en su casilla y ataca al héroe adyacente (con prioridad, un héroe no atacado aún)</li>
+        </ul>
+      </li>
+      <li><b>Op. 2:</b> enemigo no enfrentado con LDV no válida
+        <ul><li>Se desplaza para abrir 1 LDV sobre el héroe más cercano y a su alcance, permaneciendo lo más lejos posible de él y, si es posible, sin enfrentar a ningún héroe (con prioridad, un héroe no atacado aún)</li></ul>
+      </li>
+      <li><b>Op. 3:</b> enemigo no enfrentado con LDV válida
+        <ul>
+          <li>No se desplaza y…</li>
+          <li>Si es encarnizado, ataca al héroe enfrentado más cercano</li>
+          <li>En caso contrario, ataca al héroe más cercano sin recibir malus</li>
+          <li>En caso contrario, ataca al héroe más cercano sufriendo un malus</li>
+          <li>(con prioridad, un héroe no atacado aún)</li>
+        </ul>
+      </li>
+      <li><b>Op. 4:</b> el enemigo no puede seleccionar a ningún héroe para atacarlo, ni siquiera desplazándose
+        <ul><li>Se desplaza al máximo de su capacidad hacia el héroe más cercano</li></ul>
+      </li>
+    </ul>
+    <h4>Ataque de zona</h4>
+    <p>El enemigo se desplaza dentro del límite de su desplazamiento y de su alcance para atacar al mayor número de objetivos posibles, esté o no enfrentado (prioridad cuerpo a cuerpo/distancia, normal/encarnizado).</p>
+    <h4>Ataque largo</h4>
+    <p>El enemigo privilegia el cuerpo a cuerpo. Si no es posible, se coloca a 1 casilla del objetivo (con LDV válida).</p>
+    <div class="note">Icono de enemigo encarnizado: representado en las cartas de enemigo con un icono específico (garra/marca de encarnizamiento).</div>
+  </div>
+
+  <div class="card" id="k-fin">
+    <h3>Fin de combate</h3>
+    <ul>
+      <li>Cuando todos los enemigos son derrotados:
+        <ul>
+          <li>Si el héroe sigue vivo, todos sus chocs se transforman en PV</li>
+          <li>Si un héroe tiene 0 PV, transforma con prioridad 1 daño en PV para tener 1 PV</li>
+        </ul>
+      </li>
+      <li>Cuando todos los héroes tienen 0 PV (todos inconscientes, no pueden actuar más)</li>
+      <li>Si se cumple una condición especial (ej.: fin generado por una carta de escenario de cuenta atrás)</li>
+    </ul>
+  </div>
+ `
+},
+
+{id:'infiltracion', num:'08', title:'Exploración: infiltración', color:'var(--infil)',
+ subs:[
+  {id:'i-mise', title:'Configuración'},
+  {id:'i-vision', title:'Visión de los enemigos'},
+  {id:'i-desarrollo', title:'Desarrollo'},
+  {id:'i-acciones', title:'Acciones del enemigo'},
+  {id:'i-fin', title:'Fin de la infiltración'},
+  {id:'i-vacia', title:'Sala vacía'}
+ ],
+ html:`
+  <div class="card" id="i-mise">
+    <h3>Configuración</h3>
+    <ul>
+      <li>Si "Entráis en modo infiltración normal / difícil": usar la cara indicada, colocar el cubo de amenaza en 0</li>
+      <li>Si la exploración anterior era una infiltración con héroes no detectados: se permanece en infiltración, con la misma cara y el mismo nivel de amenaza</li>
+      <li>A mayor amenaza, más enemigos se activan / ven más lejos. La amenaza aumenta según las acciones de los héroes durante sus turnos</li>
+      <li>NB: si una ficha de invocación está en una sombra, voltear la ficha a su cara oscura</li>
+      <li>NB: conservar (sin reiniciar) el material de la fase de infiltración si es necesario (ej.: pasar de una sala a otra estando en infiltración)</li>
+    </ul>
+  </div>
+
+  <div class="card" id="i-vision">
+    <h3>Visión de los enemigos</h3>
+    <ul>
+      <li><b>Distancia de visión</b> = según el nivel de amenaza y las reglas de línea de visión; <b>❗</b> atención al bonus de enemigo (algunos enemigos tienen +1 casilla de visión con obstáculo molesto o +1 casilla de amenaza en visión)</li>
+      <li><b>Obstáculo bloqueante</b> = héroe, ficha, cadáver… oculto</li>
+      <li><b>Obstáculo molesto</b> = héroe, ficha, cadáver… oculto salvo si es adyacente</li>
+      <li><b>Sombra</b> = héroe, ficha, cadáver… oculto salvo si un enemigo está adyacente / la sombra no corta la línea de visión (LDV)</li>
+    </ul>
+  </div>
+
+  <div class="card" id="i-desarrollo">
+    <h3>Desarrollo</h3>
+    <ol>
+      <li><b>Fase de héroes:</b><br>
+        Recuperar los 6 PA; después, en el orden que se elija, cada héroe puede realizar 4 acciones entre las siguientes:
+        <ul>
+          <li><b>Desplazamiento:</b> gratuito + adicional (según el héroe)</li>
+          <li><b>Asesinar a distancia (5 PA):</b> arma a distancia (salvo excepción indicada en la carta), LDV sin enemigo/obstáculo molesto = enemigo muerto Y ficha de cadáver + ficha de ruido</li>
+          <li><b>Asesinar cuerpo a cuerpo (4 PA o menos según la carta):</b> con o sin arma, enemigo adyacente = enemigo muerto Y ficha de cadáver</li>
+          <li style="color:var(--text-dim);font-size:0.85rem;">NB: algunos enemigos no pueden ser asesinados, o solo con malus de PA</li>
+          <li><b>Mover cadáver (1 PA):</b> mover a su casilla o a una adyacente; apilamiento posible; una casilla de sima hace desaparecer el cadáver del tablero</li>
+          <li><b>Lanzar un hechizo (0 PA):</b> solo si el hechizo lo permite (no cuenta en el recuento de dados de infiltración)</li>
+        </ul>
+        <b>Ponerse en espera</b> (PA del tablero del héroe): ver página "Recordatorio"<br>
+        ⇒ Fin de turno: los PA restantes se pierden + recuento de las acciones realizadas para la etapa 2
+      </li>
+      <li><b>Lanzar dados de infiltración:</b> 1 dado blanco por cada tipo de acción (salvo hechizo) realizada
+        <ul>
+          <li>Se lanzan después de cada lote de acciones: fin de turno, puesta en espera, fin de reanudación de turno</li>
+          <li>Si hay que lanzar 3 dados blancos, se sustituyen por 1 dado negro</li>
+          <li>Cada icono de vigilancia = 1 punto de amenaza en el tablero de infiltración</li>
+          <li>Cara especial blanca = 1 punto de amenaza por cada equipo pesado (equipado o no) del héroe que lanza los dados</li>
+          <li>Cara especial negra = Alerta (fin de la infiltración)</li>
+        </ul>
+      </li>
+      <li><b>Fase de enemigos:</b>
+        <ul>
+          <li>Robar el número de cartas de acción según la amenaza (-1 carta en modo fácil). Voltear/aplicar efectos/descartar, una por una</li>
+          <li>Si hay una ficha de ruido, la vigilancia alcanzada por un enemigo hace que se descarte esa ficha (los demás enemigos ya no se desplazan hacia esa ficha)</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card" id="i-acciones">
+    <h3>Acciones del enemigo = Cartas de acción (parte superior)</h3>
+    <div class="example">
+      <span class="ex-label">Carta tipo "jeton" (ficha objetivo)</span>
+      <p><b>Etapa 1:</b> los 2 enemigos más cercanos a la ficha indicada se desplazan 2 casillas hacia ella (salvo si ya están encima o en una casilla adyacente), por el camino más corto (diagonal con prioridad). NB: si un enemigo llega a la casilla objetivo, se detiene ahí (o en una casilla adyacente si ya hay otro enemigo encima).</p>
+      <p><b>Etapa 2 (si está presente):</b> si el enemigo está sobre la ficha indicada, se desplaza 4 casillas en la dirección indicada. Después, <b>Vigilancia</b> = visión infinita hacia delante, 3 casillas de ancho, visión 0 a los lados y detrás.</p>
+    </div>
+    <div class="example">
+      <span class="ex-label">Carta tipo "ficha de ruido"</span>
+      <p><b>Etapa 1:</b> los 2 enemigos más cercanos a la ficha de ruido más próxima se desplazan 3 casillas hacia ella.</p>
+      <p><b>Etapa 2:</b> por cada ficha de cadáver presente, aumentar la amenaza en 1.</p>
+    </div>
+  </div>
+
+  <div class="card" id="i-fin">
+    <h3>Fin de la infiltración</h3>
+    <p><b>Alerta:</b> si se llega al final del recorrido de vigilancia, O un héroe/cadáver es detectado (*), O el mazo de cartas de acción se agota, O sale la cara especial del dado negro de infiltración; la alerta activa el modo combate con iniciativa de los héroes = 0 para el primer turno de combate (salvo si el héroe está fuera del tablero).</p>
+    <ul>
+      <li class="warn"><b>❗</b> Se anula si la siguiente acción es el asesinato del enemigo que lanza la alerta</li>
+      <li class="warn"><b>❗</b> Si un héroe está adyacente a 2 enemigos, la alerta suena obligatoriamente</li>
+    </ul>
+    <p><b>Si el héroe lo desea:</b> paso a modo combate (se recuperan todos los PA, iniciativa habitual).</p>
+    <p><b>Si todos los héroes salen del tablero.</b> (NB: un héroe con 0 PV no puede salir.)</p>
+    <p>NB: un héroe que ha salido puede decidir volver en un turno siguiente (si quedan otros héroes en el tablero).</p>
+  </div>
+
+  <div class="card" id="i-vacia">
+    <h3>Sala vacía (todos los enemigos muertos)</h3>
+    <p>Sin indicación contraria (cartas de escenario de cuenta atrás, consigna específica…), continuar la exploración con normalidad.</p>
+  </div>
+ `
+},
+
+{id:'pruebas', num:'09', title:'Pruebas', color:'var(--travel)',
+ subs:[
+  {id:'p-competencia', title:'Prueba de competencias'},
+  {id:'p-aptitudes', title:'Aptitudes'},
+  {id:'p-forzado', title:'Forzado de cerraduras'}
+ ],
+ html:`
+  <div class="card" id="p-competencia">
+    <h3>Prueba de competencias</h3>
+    <table>
+      <tr><th>Característica</th></tr>
+      <tr><td>Físico · Destreza · Sentidos · Inteligencia · Conocimientos</td></tr>
+    </table>
+    <h4>Tipo de prueba</h4>
+    <ul>
+      <li><b>Solo:</b> participa un único héroe</li>
+      <li><b>Individual:</b> participa cada héroe (cada uno con su propio resultado frente a la prueba)</li>
+      <li><b>Grupo:</b> se acumulan las fichas de éxito. Cada uno en su turno: si falla, no se añade ninguna ficha de éxito; si tiene éxito, se añaden las fichas obtenidas</li>
+    </ul>
+    <h4>1) Lanzar los dados</h4>
+    <p><b>Nº de D12 de competencia</b> = valor de la característica asociada a la prueba + 1 sobre la característica si se usa 1 ficha de aura (1 vez por prueba, opcional) + bonusaptitud(es) + condiciones indicadas por la prueba / Atención: máximo 5 D12 a lanzar.</p>
+    <p><b>Nº de D12 de dificultad</b> = número indicado por la prueba + efectos de caras especiales (opcional).</p>
+    <h4>2) Contar los éxitos y los fallos</h4>
+    <p>Si se obtiene la condición de fallo de la prueba en la primera tirada, se aplica el resultado y se descartan todos los éxitos.</p>
+    <p>En caso contrario, contar los éxitos y volver a lanzar los dados hasta alcanzar el nivel de éxito (modo fácil: las caras especiales = éxitos).</p>
+    <p>NB: si hay varios niveles de éxito, se elige a cuál se quiere llegar…</p>
+    <p>NB2: los niveles de éxito pueden estar condicionados. Por ejemplo: "El nivel de Éxito es 4, al que hay que añadir 2 más por cada miembro del grupo" o "El nivel de Éxito es 10, al que hay que restar 1 por cada cristal que posea el grupo (según la consigna de la prueba)".</p>
+    <p>NB3: algunos niveles de éxito son ocultos, por lo que se puede detener la prueba cuando se quiera.</p>
+  </div>
+
+  <div class="card" id="p-aptitudes">
+    <h3>Aptitudes</h3>
+    <p>Vigilancia · Demolición · Equilibrio · Escalada · Alquimia · Camuflaje · Carisma · Mecánica · Natación · Fuerza · Fabricación · Conocimientos y leyendas</p>
+    <p>Se usan a menudo en las pruebas de competencia. Ejemplo: prueba sobre la característica "Físico" + aptitud "Demolición" ("Forzar la puerta").</p>
+    <p>Si el héroe tiene un talento o hechizo con un efecto pasivo correspondiente a la aptitud ⇒ bonus (en este ejemplo, la cara especial = éxito).</p>
+  </div>
+
+  <div class="card" id="p-forzado">
+    <h3>Forzado de cerraduras (Crochetage)</h3>
+    <ul>
+      <li>Requiere obligatoriamente una ganzúa (llave) <b>❗</b> (se descarta al final de la prueba)</li>
+      <li><b>Color de la ganzúa</b> = dificultad de la prueba = nº de stops
+        <ul>
+          <li><span class="chip blue"></span> <b>Azul</b> = 1 stop (más difícil) para estar en fallo</li>
+          <li><span class="chip violet"></span> <b>Violeta</b> = 2 stops (más fácil) para estar en fallo</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+ `
+},
+
+{id:'viaje', num:'10', title:'Viaje', color:'var(--travel)',
+ subs:[
+  {id:'v-principio', title:'Configuración y principio de viaje'},
+  {id:'v-pasos', title:'Desarrollo del viaje'},
+  {id:'v-desplazamiento', title:'Desplazamiento'},
+  {id:'v-descanso', title:'Carta de descanso'},
+  {id:'v-pueblo', title:'Pueblo / Posada'},
+  {id:'v-recoleccion', title:'Recolección y fabricación'}
+ ],
+ html:`
+  <div class="card" id="v-principio">
+    <h3>Configuración y principio de viaje</h3>
+    <ul>
+      <li>Grupo inseparable, salvo que se indique lo contrario / La ficha de Grupo = posición del grupo</li>
+      <li>Algunas destinaciones se presentan mediante cartas de Escenario (que se colocan en el tablero de viaje)</li>
+      <li>Si aparece una "zona hexágono" con un nº de capítulo, ir al capítulo correspondiente del libro de aventura</li>
+      <li>Colocar la ficha de Grupo en el tablero de región 1 como se indique en el libro de aventura</li>
+      <li>Mezclar las cartas de viaje de Día y de Noche y colocarlas en el tablero de viaje (indican el ritmo de desplazamiento del grupo)</li>
+      <li>Colocar la ficha de meteorología en "buen tiempo"</li>
+      <li>Tener a mano la Carta de Descanso, la carta de Fabricación, las fichas de viaje y la Rueda de exploración</li>
+      <li>Retirar la carta F del mazo de cartas de evento, mezclar el resto y colocarlas junto al tablero de viaje (la carta F se añade a partir de la fortaleza de las sombras)</li>
+    </ul>
+    <p>El viaje comienza/continúa cuando el libro de aventura indica cerrarlo y comenzar/reanudar el viaje.</p>
+    <p>Desarrollo de la jornada en 6 espacios (4 cartas de Día y 2 cartas de Noche).</p>
+    <div class="warn"><b>Atención:</b> no guardar el material de la fase de viaje salvo que se indique. Si falta espacio, usar la hoja de guardado.</div>
+  </div>
+
+  <div class="card" id="v-pasos">
+    <h3>Desarrollo del viaje</h3>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div>Robar 1 carta de viaje de Día/Noche y realizar el paso 2a o 2b, O si se juega una carta de Descanso, ir al paso 2c o 2d.</div></div>
+      <div class="step"><div class="n">2a</div><div><b>Terreno de la carta de viaje ≠ terreno del grupo:</b> usar la cara de la carta sin terreno, colocarla bajo el tablero de viaje, resolver los efectos indicados (cambio de meteorología, tomar ficha de viaje si se cumple la condición, ir al pueblo…).</div></div>
+      <div class="step"><div class="n">2b</div><div><b>Terreno de la carta de viaje = terreno del grupo:</b> usar la cara con terreno (1ª parte de la entrada de evento), colocarla bajo el tablero de viaje. Robar carta de evento, usar el lado con meteorología = meteorología del tablero de viaje (2ª parte de la entrada de evento), colocar la carta de evento bajo la carta de viaje ⇒ resolver de inmediato la "Entrada de evento" del libro de eventos.</div></div>
+      <div class="step"><div class="n">2c</div><div><b>Carta de descanso usada sobre "fuego de campamento":</b> realizar el efecto y colocarla bajo el tablero de viaje. Robar carta de evento, usar el lado con meteorología = meteorología del tablero de viaje (2ª parte de la entrada de evento), colocar la carta de evento bajo la carta de viaje ⇒ resolver de inmediato la "Entrada de evento" del libro de eventos.</div></div>
+      <div class="step"><div class="n">2d</div><div><b>Carta de descanso usada sobre "posada"</b> (si lo indica el libro o si se accede al pueblo vía la rueda de exploración): realizar el efecto y colocarla bajo el tablero de viaje.</div></div>
+      <div class="step"><div class="n">3</div><div><b>Opcional:</b> desplazarse, descansar, ir al pueblo, recolectar, fabricar.</div></div>
+      <div class="step"><div class="n">4</div><div>Recomenzar los pasos 1 a 3.</div></div>
+      <div class="step"><div class="n">5</div><div><b>Fin de jornada:</b> colocar un cristal en el tablero de viaje, volver a mezclar las cartas en sus mazos respectivos y comenzar una nueva jornada (salvo la carta de Descanso: si se usó, apartarla).</div></div>
+    </div>
+    <p style="margin-top:10px;">NB: cambio de armadura posible antes de robar 1 carta de viaje.</p>
+    <div class="example">
+      <span class="ex-label">Ejemplo</span>
+      <p>Si estáis en llanura (terreno del grupo) y hace buen tiempo (meteorología del tablero de viaje), se asocian ambas cartas de esa manera para obtener una Entrada de evento.</p>
+    </div>
+    <div class="example">
+      <span class="ex-label">Ejemplo — Carta de Descanso ("fuego de campamento")</span>
+      <p>Los efectos del Fuego de campamento permiten a los héroes lanzar dados para recuperar Puntos de Vida y reactivar fichas de Aura, y esto por cada símbolo de Amenaza revelado. Si es de noche, las caras especiales de los dados de Infiltración se activan y valen 3 de Vigilancia.</p>
+    </div>
+  </div>
+
+  <div class="card" id="v-desplazamiento">
+    <h3>Desplazamiento</h3>
+    <p>Posible únicamente si hay fichas de viaje disponibles (buen tiempo ⇒ 2 fichas / mal tiempo ⇒ 3 fichas).</p>
+    <p>Desplazamiento en cualquier dirección, pero imposible sobre el mar.</p>
+    <p>Tras realizar el desplazamiento (si lo hay), robar una nueva carta de viaje, etc.</p>
+    <h4>Desplazamiento aleatorio / forzado / elegido</h4>
+    <ul>
+      <li>Desplazamiento impuesto por el libro</li>
+      <li>Si la consigna es un icono con un solo hexágono, elegir un hexágono adyacente para desplazarse</li>
+      <li>Si la consigna es un icono con un signo de interrogación, robar 1 carta de acción y desplazar al grupo en la dirección indicada por la brújula (si la zona es mar, robar una nueva carta de acción)</li>
+    </ul>
+  </div>
+
+  <div class="card" id="v-descanso">
+    <h3>Carta de descanso</h3>
+    <p>1 vez por día como máximo (incluso si ya está colocada en un espacio y el libro indica realizar 1 descanso).</p>
+    <p>Utilizable como carta de viaje o cuando lo indique el libro de aventura.</p>
+  </div>
+
+  <div class="card" id="v-pueblo">
+    <h3>Pueblo / Posada</h3>
+    <p><b>Posada</b> (vía libro): recuperación de todos los PV y auras.</p>
+    <p><b>Pueblo</b> (opción de carta de viaje):</p>
+    <ul>
+      <li><b>Taberna</b> (Comida: 2 PO para el grupo = 2 PV + 1 aura por héroe), 1 vez por fase de pueblo</li>
+      <li><b>Habitación</b> (Noche ⇒ 2 PO por héroe = todos los PV y auras para todos los héroes)</li>
+      <li><b>Mercado</b> (vía libro o carta de viaje): robar el número de cartas indicado de los mazos correspondientes, mostrarlas a todos, comprar lo que se quiera según los precios indicados en las cartas / vender lo que se quiera a mitad del precio indicado en la carta</li>
+    </ul>
+  </div>
+
+  <div class="card" id="v-recoleccion">
+    <h3>Recolección y fabricación</h3>
+    <h4>Recolección</h4>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div>Gastar 1 ficha de viaje</div></div>
+      <div class="step"><div class="n">2</div><div>Seleccionar en la rueda el terreno = terreno donde está el grupo</div></div>
+      <div class="step"><div class="n">3</div><div>Elegir al recolector/héroe y sacar "Conocimientos del héroe × 2 = nº de cartas de acción"</div></div>
+      <div class="step"><div class="n">4</div><div>Recolectar, por cada gema sacada, 1 único recurso</div></div>
+    </div>
+    <h4>Fabricación</h4>
+    <p>Convertir recursos en objetos, con la posibilidad de transmitir recursos entre héroes.</p>
+  </div>
+ `
+}
+];
+
+/* ======================= RENDER ======================= */
+const root = document.getElementById('sectionsRoot');
+const toc = document.getElementById('toc');
+
+SECTIONS.forEach((sec, idx) => {
+  // TOC entry
+  const group = document.createElement('div');
+  group.className = 'toc-group' + (idx===0 ? ' open' : '');
+  const head = document.createElement('div');
+  head.className = 'toc-head';
+  head.innerHTML = `<span class="dot" style="background:${sec.color}"></span><span>${sec.title}</span><span class="car">▸</span>`;
+  head.addEventListener('click', () => group.classList.toggle('open'));
+  group.appendChild(head);
+  const sub = document.createElement('ul');
+  sub.className = 'toc-sub';
+  sec.subs.forEach(s => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="#${s.id}" data-target="${s.id}">${s.title}</a>`;
+    sub.appendChild(li);
+  });
+  group.appendChild(sub);
+  toc.appendChild(group);
+
+  // Section
+  const section = document.createElement('section');
+  section.className = 'section';
+  section.id = sec.id;
+  section.innerHTML = `
+    <div class="section-title">
+      <div class="hex" style="background:${sec.color}">${sec.num}</div>
+      <h2>${sec.title}</h2>
+    </div>
+    <div class="section-thread" style="background:${sec.color}"></div>
+    ${sec.html}
+  `;
+  root.appendChild(section);
+});
+
+// close sidebar link click on mobile + active state
+document.querySelectorAll('.toc-sub a').forEach(a=>{
+  a.addEventListener('click', ()=>{
+    document.querySelectorAll('.toc-sub a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.getElementById('sidebar').classList.remove('open');
+  });
+});
+
+/* ======================= MENU MOBILE ======================= */
+document.getElementById('menuToggle').addEventListener('click', ()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+});
+
+/* ======================= BACK TO TOP ======================= */
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', ()=>{
+  backBtn.classList.toggle('show', window.scrollY > 500);
+});
+backBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ======================= LEGEND MODAL ======================= */
+const legendBackdrop = document.getElementById('legendBackdrop');
+document.getElementById('legendBtn').addEventListener('click', ()=> legendBackdrop.classList.add('show'));
+document.getElementById('legendClose').addEventListener('click', ()=> legendBackdrop.classList.remove('show'));
+legendBackdrop.addEventListener('click', (e)=>{ if(e.target === legendBackdrop) legendBackdrop.classList.remove('show'); });
+
+/* ======================= BUSQUEDA ======================= */
+const searchInput = document.getElementById('searchInput');
+const clearBtn = document.getElementById('clearSearch');
+const noResults = document.getElementById('noResults');
+
+function stripMarks(el){
+  el.querySelectorAll('mark').forEach(m=>{
+    m.replaceWith(document.createTextNode(m.textContent));
+  });
+}
+
+function highlight(el, term){
+  if(!term) return;
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  let n;
+  while(n = walker.nextNode()){
+    if(n.parentElement.tagName === 'MARK') continue;
+    if(n.parentElement.closest('h3,h4,.ex-label')) continue; // keep headers clean-ish but still searchable
+    nodes.push(n);
+  }
+  const re = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'ig');
+  nodes.forEach(node=>{
+    const text = node.textContent;
+    if(re.test(text)){
+      const span = document.createElement('span');
+      span.innerHTML = text.replace(re, '<mark>$1</mark>');
+      node.replaceWith(span);
+    }
+  });
+}
+
+function runSearch(){
+  const term = searchInput.value.trim();
+  clearBtn.style.display = term ? 'block' : 'none';
+  const cards = document.querySelectorAll('.card');
+  let anyVisible = false;
+  const sectionsVisible = {};
+
+  cards.forEach(card=>{
+    stripMarks(card);
+    if(!term){
+      card.classList.remove('hidden');
+      return;
+    }
+    const match = card.textContent.toLowerCase().includes(term.toLowerCase());
+    card.classList.toggle('hidden', !match);
+    if(match){
+      anyVisible = true;
+      highlight(card, term);
+      const sectionEl = card.closest('.section');
+      if(sectionEl) sectionsVisible[sectionEl.id] = true;
+    }
+  });
+
+  document.querySelectorAll('.section').forEach(sec=>{
+    if(!term){ sec.classList.remove('hidden'); return; }
+    sec.classList.toggle('hidden', !sectionsVisible[sec.id]);
+  });
+
+  noResults.style.display = (term && !anyVisible) ? 'block' : 'none';
+}
+searchInput.addEventListener('input', runSearch);
+clearBtn.addEventListener('click', ()=>{ searchInput.value=''; runSearch(); searchInput.focus(); });
+</script>
 </body>
 </html>
